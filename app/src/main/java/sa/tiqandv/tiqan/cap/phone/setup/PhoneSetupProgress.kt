@@ -44,7 +44,7 @@ internal class PhoneSetupProgress(service: ScreenAccessibility) {
                         CircularProgressIndicator(Modifier.size(14.dp), color = colors.accent, strokeWidth = 2.dp)
                     }
                     Text(
-                        stringResource(if (waiting.value) R.string.phone_setup_confirm_prompt else R.string.phone_setup_mika_working),
+                        stringResource(if (waiting.value) R.string.phone_setup_confirm_prompt else R.string.phone_setup_tiqan_working),
                         color = colors.ink,
                         style = MikaType.Label,
                     )

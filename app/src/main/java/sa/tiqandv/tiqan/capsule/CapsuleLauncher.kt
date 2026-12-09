@@ -242,7 +242,7 @@ object CapsuleLauncher {
         LaunchEntry.NewChat -> tr(R.string.capsule_arc_new_chat)
         LaunchEntry.VoiceCall -> tr(R.string.capsule_arc_voice_call)
         LaunchEntry.Teach -> tr(R.string.capsule_arc_teach)
-        LaunchEntry.OpenMika -> tr(R.string.capsule_arc_open_mika)
+        LaunchEntry.OpenMika -> tr(R.string.capsule_arc_open_tiqan)
         // 常用任务那格用任务标题,见 [items];走到这里说明调用方没带标题
         LaunchEntry.Saved -> tr(R.string.recommendations_title)
         // 小应用那格用它的名字,见 [items];名字还没读到时用这个

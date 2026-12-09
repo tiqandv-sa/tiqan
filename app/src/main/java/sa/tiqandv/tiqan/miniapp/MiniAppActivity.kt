@@ -653,7 +653,7 @@ class MiniAppActivity : ComponentActivity() {
             "undo" to R.string.miniapp_ui_undo,
             "undone" to R.string.miniapp_ui_undone,
             "empty" to R.string.miniapp_ui_empty,
-            "byMika" to R.string.miniapp_ui_by_mika,
+            "byMika" to R.string.miniapp_ui_by_tiqan,
             "auto" to R.string.miniapp_ui_auto,
             "imported" to R.string.miniapp_ui_imported,
             "asked" to R.string.miniapp_ui_asked,

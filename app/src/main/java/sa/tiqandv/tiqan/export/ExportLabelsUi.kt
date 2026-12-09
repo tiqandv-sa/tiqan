@@ -7,7 +7,7 @@ import sa.tiqandv.tiqan.core.export.ExportLabels
 object ExportLabelsUi {
     fun of(context: Context) = ExportLabels(
         user = context.getString(R.string.export_label_user),
-        mika = context.getString(R.string.export_label_mika),
+        mika = context.getString(R.string.export_label_tiqan),
         steer = context.getString(R.string.export_label_steer),
         answer = context.getString(R.string.export_label_answer),
         toolSteps = context.getString(R.string.export_label_tool_steps),

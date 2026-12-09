@@ -59,7 +59,7 @@ internal fun undoOutcome(r: ActionResult?): UndoOutcome = when {
 /** 写入来源的种类（`user`、`mika:…`、`mcp`、`feed:…`、`script:…`、`import`），面板里写成给人看的名字。 */
 enum class LogSource(@StringRes val label: Int?) {
     You(R.string.miniapp_log_by_you),
-    Mika(R.string.miniapp_log_by_mika),
+    Mika(R.string.miniapp_log_by_tiqan),
     Computer(R.string.miniapp_log_by_computer),
     Feed(R.string.miniapp_log_by_feed),
     Script(R.string.miniapp_log_by_script),

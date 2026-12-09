@@ -83,7 +83,7 @@ fun MiniAppScaffold(
             onLeft = onBack,
             leftLabel = stringResource(R.string.back),
             right = {
-                BarIconButton(MikaIcons.Message, stringResource(R.string.miniapp_ask_mika), onAsk)
+                BarIconButton(MikaIcons.Message, stringResource(R.string.miniapp_ask_tiqan), onAsk)
                 BarIconButton(MikaIcons.Edit, stringResource(R.string.miniapp_edit), onEdit)
                 if (menu.isNotEmpty()) MoreMenu(menu)
             },

@@ -69,7 +69,7 @@ object CardCopy {
     val APPROVE_ONCE_ONLY: String get() = tr(R.string.card_approve_once)
     val DECLINE: String get() = tr(R.string.action_decline)
     val SEE_PROCESS: String get() = tr(R.string.card_see_process)
-    val BACK_TO_MIKA: String get() = tr(R.string.card_back_to_mika)
+    val BACK_TO_MIKA: String get() = tr(R.string.card_back_to_tiqan)
     val SEND: String get() = tr(R.string.chat_send)
     val NEW_CHAT: String get() = tr(R.string.chat_new)
     val CONTINUE_LAST: String get() = tr(R.string.card_continue_last)
