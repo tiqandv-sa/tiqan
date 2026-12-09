@@ -1,6 +1,6 @@
-name: Mika Dev APK
+name: Tiqan Dev APK
 
-# Build a dev APK from any branch on demand (Actions › Mika Dev APK › Run workflow).
+# Build a dev APK from any branch on demand (Actions › Tiqan Dev APK › Run workflow).
 on:
   workflow_dispatch:
 
