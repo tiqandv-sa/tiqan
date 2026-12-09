@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">Configuração rápida</string>
     <string name="telegram_setup_guide_note">Cada usuário usa seu próprio bot privado para que as mensagens nunca passem por um servidor compartilhado.</string>
     <string name="telegram_step1_title">1. Crie um bot com @BotFather</string>
-    <string name="telegram_step1_sub">Toque em Abrir (copia /newbot para você), envie para @BotFather, escolha um nome e depois um nome de usuário único terminado em _bot (ex: my_mika_bot).</string>
+    <string name="telegram_step1_sub">Toque em Abrir (copia /newbot para você), envie para @BotFather, escolha um nome e depois um nome de usuário único terminado em _bot (ex: my_tiqan_bot).</string>
     <string name="telegram_open_botfather">Abrir</string>
     <string name="telegram_step2_title">2. Copie o token HTTP API</string>
     <string name="telegram_step2_sub">Copie o token que @BotFather enviar, cole abaixo e toque em Verificar e parear.</string>

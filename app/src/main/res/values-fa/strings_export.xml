@@ -33,7 +33,7 @@
     <string name="export_warnings">%1$d مورد قابل گنجاندن نبود.</string>
     <string name="export_filename_fallback">گفتگوی تيقن AI</string>
     <string name="export_label_user">کاربر</string>
-    <string name="export_label_mika">تيقن AI</string>
+    <string name="export_label_tiqan">تيقن AI</string>
     <string name="export_label_steer">پیام در حین کار</string>
     <string name="export_label_answer">پاسخ</string>
     <string name="export_label_tool_steps">مراحل ابزار</string>

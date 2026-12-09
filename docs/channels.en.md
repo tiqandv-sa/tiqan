@@ -1,8 +1,8 @@
-# Use Mika from WeChat, Telegram, Discord and Slack
+# Use Tiqan from WeChat, Telegram, Discord and Slack
 
 [简体中文](channels.md) | English
 
-Mika has four built-in messaging channels: WeChat, Telegram, Discord and Slack. Once one is connected, you can message Mika from any device; it gets the work done on this Android phone and sends text and image results back. Go to Settings › Capabilities › Messaging channels; each channel has its own page.
+Tiqan has four built-in messaging channels: WeChat, Telegram, Discord and Slack. Once one is connected, you can message Tiqan from any device; it gets the work done on this Android phone and sends text and image results back. Go to Settings › Capabilities › Messaging channels; each channel has its own page.
 
 What all channels have in common:
 
@@ -10,12 +10,12 @@ What all channels have in common:
 - Private chats only, and only with the account you paired or linked. Group chats, channels and other people are ignored.
 - Each channel page has a "Receive … messages" switch. Turn it off to pause that channel, on to resume.
 - To let tasks run while the phone is locked, turn on the channel's remote wake/unlock switch (off by default). Before that, open Settings › Advanced › Connect a computer › Advanced settings, turn on "Allow remote wake and unlock", and save your lock-screen PIN or password.
-- While Mika is paused, new tasks from messaging channels are not accepted.
-- Messages sent to Discord or Slack while Mika was offline (no network, or the app was stopped) are picked up after it reconnects; replies inside a Slack thread are not. WeChat and Telegram are polled, so offline messages arrive as usual.
+- While Tiqan is paused, new tasks from messaging channels are not accepted.
+- Messages sent to Discord or Slack while Tiqan was offline (no network, or the app was stopped) are picked up after it reconnects; replies inside a Slack thread are not. WeChat and Telegram are polled, so offline messages arrive as usual.
 - Long replies are split into several messages to fit each channel's limit, preferably at paragraph and sentence breaks. Formatting in replies (bold, headings, links, lists, code) is converted per channel: Discord shows it as is, Slack gets its own format, WeChat and Telegram get plain text with the markup removed (links become "text (URL)").
-- Only text and images are handled for now. For other kinds of messages Mika replies that it can't handle them yet.
-- On the phone you can say "send the result to my WeChat / Telegram / Discord / Slack" and Mika delivers the result to that chat; without naming one it uses the bound channel you used most recently. Once any channel is bound, scheduled reminders and call summaries are also pushed there (the phone notification stays).
-- You can also ask Mika to schedule tasks from a channel (e.g. "send me the weather every morning at 8"); each run's result goes back to the channel that created it.
+- Only text and images are handled for now. For other kinds of messages Tiqan replies that it can't handle them yet.
+- On the phone you can say "send the result to my WeChat / Telegram / Discord / Slack" and Tiqan delivers the result to that chat; without naming one it uses the bound channel you used most recently. Once any channel is bound, scheduled reminders and call summaries are also pushed there (the phone notification stays).
+- You can also ask Tiqan to schedule tasks from a channel (e.g. "send me the weather every morning at 8"); each run's result goes back to the channel that created it.
 
 ## WeChat
 
@@ -26,7 +26,7 @@ No token needed: link by scanning a QR code.
 3. Then open the bot's private chat in WeChat and send text or images.
 
 - Message scope is "Only you, in private chat".
-- First version supports private text, images and real tasks, plus Mika's questions, results and notices. Payment confirmations and phone takeover are handled on the phone only. Voice, files, groups and multiple accounts come later.
+- First version supports private text, images and real tasks, plus Tiqan's questions, results and notices. Payment confirmations and phone takeover are handled on the phone only. Voice, files, groups and multiple accounts come later.
 - Up to 10 images per message, at most 10 MiB each (or the attachment size limit in settings, if smaller).
 - "Allow WeChat tasks to wake and unlock" only lets tasks from your own linked WeChat private chat try to wake and unlock the phone. Linking again turns it off. It never uses credentials sent in WeChat messages.
 - "Unlink" stops receiving new messages, removes the saved binding from the phone, and revokes automatic unlocking for WeChat tasks.
@@ -36,9 +36,9 @@ No token needed: link by scanning a QR code.
 
 Uses your own private Telegram bot.
 
-1. Open Settings › Capabilities › Messaging channels › Telegram. In step 1 tap "Open" (it copies `/newbot` for you), send it to @BotFather, pick a display name, then a unique username ending in `_bot` (for example `my_mika_bot`).
+1. Open Settings › Capabilities › Messaging channels › Telegram. In step 1 tap "Open" (it copies `/newbot` for you), send it to @BotFather, pick a display name, then a unique username ending in `_bot` (for example `my_tiqan_bot`).
 2. Copy the HTTP API token @BotFather replies with, paste it into "Bot token", and tap "Verify & pair".
-3. Pair your Telegram account: tap "Open in Telegram" (or scan the QR code from another device) and press Start. From then on the bot only answers your account; it greets you with "Connected to Mika!".
+3. Pair your Telegram account: tap "Open in Telegram" (or scan the QR code from another device) and press Start. From then on the bot only answers your account; it greets you with "Connected to Tiqan!".
 
 - Supported: text tasks and follow-up replies, sending and receiving images, auto-splitting long replies, phone automation and remote unlock.
 - The page also has "Send test" and "Open chat". "Unbind bot" removes the saved token and unpairs your account; you can pair again anytime.
@@ -56,10 +56,10 @@ Step 2 · Pair your Discord DM:
 
 1. Add the bot to a private server first: Discord blocks DMs until you share a server or authorize the app. Tap "Add bot", pick a private server, and tap Authorize.
 2. Copy the pairing code shown on the page (`!pair` followed by a one-time code).
-3. Open the bot DM, paste and send it. The bot replies "Paired with Mika!" when done.
+3. Open the bot DM, paste and send it. The bot replies "Paired with Tiqan!" when done.
 
 - Supported: text messages and follow-up replies, images and screenshots, auto-split long replies, remote phone tasks.
-- While "Receive Discord messages" is on, Mika keeps the Discord connection open in the background.
+- While "Receive Discord messages" is on, Tiqan keeps the Discord connection open in the background.
 - If Discord rejects the token, the page says so; check or regenerate it in the Developer Portal and change the token.
 
 ## Slack
@@ -75,11 +75,11 @@ Step 1 · Create & verify Slack app:
 Step 2 · Pair your Slack DM:
 
 1. Copy the pairing code shown on the page (`!pair` followed by a one-time code).
-2. Open your Mika app DM in Slack, paste and send it.
+2. Open your Tiqan app DM in Slack, paste and send it.
 
 - Supported: text messages and follow-up replies, images and file uploads, auto-split long replies, remote phone tasks.
-- If the page asks you to enable Socket Mode, turn it on under Settings → Socket Mode in your Slack app; Mika reconnects by itself.
+- If the page asks you to enable Socket Mode, turn it on under Settings → Socket Mode in your Slack app; Tiqan reconnects by itself.
 
 ## Feishu
 
-Feishu is not set up inside the app. A connector runs on your computer (`companions/mika-feishu`) and hands tasks to Mika on the phone over your local or private network. See [Feishu](feishu.en.md).
+Feishu is not set up inside the app. A connector runs on your computer (`companions/tiqan-feishu`) and hands tasks to Tiqan on the phone over your local or private network. See [Feishu](feishu.en.md).

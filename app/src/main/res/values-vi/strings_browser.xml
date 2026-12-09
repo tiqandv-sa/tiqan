@@ -54,8 +54,8 @@
     <string name="browser_home">Trang bắt đầu</string>
     <string name="share">Chia sẻ</string>
     <string name="more">Thêm</string>
-    <string name="browser_login_for_mika">Đăng nhập cho تيقن AI</string>
-    <string name="browser_login_for_mika_sub">" · mở phiên bản %1$s mà تيقن AI dùng cho tác vụ; sau khi bạn đăng nhập, تيقن AI cũng có thể dùng nó"</string>
+    <string name="browser_login_for_tiqan">Đăng nhập cho تيقن AI</string>
+    <string name="browser_login_for_tiqan_sub">" · mở phiên bản %1$s mà تيقن AI dùng cho tác vụ; sau khi bạn đăng nhập, تيقن AI cũng có thể dùng nó"</string>
     <string name="browser_mobile">Di động</string>
     <string name="browser_copy_link">Sao chép liên kết</string>
     <string name="browser_open_outside">Mở bằng trình duyệt khác</string>

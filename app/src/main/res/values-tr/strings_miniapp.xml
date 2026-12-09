@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">Bunu geri al</string>
     <string name="miniapp_ui_undone">Geri alındı</string>
     <string name="miniapp_ui_empty">Henüz veri yok</string>
-    <string name="miniapp_ui_by_mika">تيقن AI ekledi</string>
+    <string name="miniapp_ui_by_tiqan">تيقن AI ekledi</string>
     <string name="miniapp_ui_auto">Otomatik eklendi</string>
     <string name="miniapp_ui_imported">İçe aktarıldı</string>
     <string name="miniapp_ui_asked">تيقن AI\'ya gönderildi</string>
@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">تيقن AI\'ya göndermek için bir düğmeye dokunun</string>
     <string name="miniapp_ui_busy">Önceki işlem hâlâ sürüyor, birazdan tekrar deneyin</string>
     <string name="miniapp_ui_ai_timeout">Zamanında yanıt gelmedi, tekrar deneyin</string>
-    <string name="miniapp_ask_mika">تيقن AI\'ya sor</string>
+    <string name="miniapp_ask_tiqan">تيقن AI\'ya sor</string>
     <string name="miniapp_edit">Düzenle</string>
     <string name="miniapp_ask_about">"%1$s hakkında: "</string>
     <string name="miniapp_suggestion">تيقن AI öneriyor: %1$s</string>
@@ -97,7 +97,7 @@
     <string name="miniapp_log_empty">Henüz kayıtlı değişiklik yok.</string>
     <string name="miniapp_log_note">Son 100 değişiklik; kayıt 30 gün tutulur.</string>
     <string name="miniapp_log_by_you">Siz</string>
-    <string name="miniapp_log_by_mika">تيقن AI</string>
+    <string name="miniapp_log_by_tiqan">تيقن AI</string>
     <string name="miniapp_log_by_computer">Bilgisayar</string>
     <string name="miniapp_log_by_feed">Veri kaynağı</string>
     <string name="miniapp_log_by_script">Betik</string>

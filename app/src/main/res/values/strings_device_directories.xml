@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">Folder hints</string>
     <string name="device_dirs_source_preset">Preset</string>
     <string name="device_dirs_source_user">Edited by you</string>
-    <string name="device_dirs_source_mika">Edited by تيقن AI</string>
+    <string name="device_dirs_source_tiqan">Edited by تيقن AI</string>
 </resources>

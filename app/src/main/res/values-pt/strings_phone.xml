@@ -22,7 +22,7 @@
     <string name="phone_step_a11y_body">Você pode pular: o تيقن AI ativa depois do pareamento.</string>
     <string name="phone_step_a11y_assisted_body">Depois de ativar, o تيقن AI faz os próximos passos por você.</string>
     <string name="phone_step_a11y_confirm_body">A acessibilidade do تيقن AI está ativada.</string>
-    <string name="phone_setup_mika_working">تيقن AI está trabalhando…</string>
+    <string name="phone_setup_tiqan_working">تيقن AI está trabalhando…</string>
     <string name="phone_setup_confirm_prompt">Confirme o aviso do Android</string>
     <string name="phone_assist_failed">Não deu para concluir automaticamente. Faça manualmente.</string>
     <string name="phone_step_a11y_action">Ativar</string>
@@ -85,7 +85,7 @@
     <string name="fail_revoked">O pareamento expirou</string>
     <string name="fail_revoked_body">O sistema pode tê-lo revogado depois de muito tempo sem uso, ou ele foi removido. Basta parear de novo. Ative “Desativar tempo limite de autorização do adb” em Opções do desenvolvedor para ele não expirar mais.</string>
     <string name="fail_key_unreadable">Não é possível ler a chave de pareamento</string>
-    <string name="fail_key_unreadable_body">O تيقن AI não consegue mais ler a chave usada no pareamento. Pareie de novo uma vez; o تيقن AI criará uma chave nova e a entrada antiga “mika@…” em Dispositivos pareados poderá ser removida.</string>
+    <string name="fail_key_unreadable_body">O تيقن AI não consegue mais ler a chave usada no pareamento. Pareie de novo uma vez; o تيقن AI criará uma chave nova e a entrada antiga “tiqan@…” em Dispositivos pareados poderá ser removida.</string>
     <string name="fail_helper">Conectado, mas não foi possível se preparar</string>
     <string name="fail_helper_body">Tentar de novo costuma resolver.</string>
     <string name="fail_unknown">Algo deu errado</string>

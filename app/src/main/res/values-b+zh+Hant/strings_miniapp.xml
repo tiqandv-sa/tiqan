@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">撤銷這條</string>
     <string name="miniapp_ui_undone">已撤銷</string>
     <string name="miniapp_ui_empty">還沒有資料</string>
-    <string name="miniapp_ui_by_mika">تيقن AI 記的</string>
+    <string name="miniapp_ui_by_tiqan">تيقن AI 記的</string>
     <string name="miniapp_ui_auto">自動記的</string>
     <string name="miniapp_ui_imported">匯入的</string>
     <string name="miniapp_ui_asked">已交給 تيقن AI</string>
@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">點一下按鈕才能交給 تيقن AI</string>
     <string name="miniapp_ui_busy">上一個還在處理，稍後再試</string>
     <string name="miniapp_ui_ai_timeout">等了太久沒有回應，請再試一次</string>
-    <string name="miniapp_ask_mika">問 تيقن AI</string>
+    <string name="miniapp_ask_tiqan">問 تيقن AI</string>
     <string name="miniapp_edit">改一改</string>
     <string name="miniapp_ask_about">關於%1$s：</string>
     <string name="miniapp_suggestion">تيقن AI 建議：%1$s</string>
@@ -97,7 +97,7 @@
     <string name="miniapp_log_empty">還沒有變化記錄。</string>
     <string name="miniapp_log_note">最近 100 筆變化，記錄保留 30 天。</string>
     <string name="miniapp_log_by_you">你</string>
-    <string name="miniapp_log_by_mika">تيقن AI</string>
+    <string name="miniapp_log_by_tiqan">تيقن AI</string>
     <string name="miniapp_log_by_computer">電腦</string>
     <string name="miniapp_log_by_feed">資料來源</string>
     <string name="miniapp_log_by_script">腳本</string>

@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">快速设置</string>
     <string name="telegram_setup_guide_note">每位用户使用自己的私有 Telegram 机器人，消息直连官方接口，不经过任何第三方服务器。</string>
     <string name="telegram_step1_title">1. 在 @BotFather 创建机器人</string>
-    <string name="telegram_step1_sub">点击打开（会自动复制 /newbot），发给 @BotFather，先起一个显示名称，再起一个以 _bot 结尾的唯一用户名（例如 my_mika_bot）。</string>
+    <string name="telegram_step1_sub">点击打开（会自动复制 /newbot），发给 @BotFather，先起一个显示名称，再起一个以 _bot 结尾的唯一用户名（例如 my_tiqan_bot）。</string>
     <string name="telegram_open_botfather">打开</string>
     <string name="telegram_step2_title">2. 复制 HTTP API 令牌</string>
     <string name="telegram_step2_sub">复制 @BotFather 回复的 API 令牌，粘贴到下方并点击「验证并配对」。</string>

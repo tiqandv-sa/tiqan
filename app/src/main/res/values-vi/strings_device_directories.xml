@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">Gợi ý thư mục</string>
     <string name="device_dirs_source_preset">Đặt sẵn</string>
     <string name="device_dirs_source_user">Do bạn sửa</string>
-    <string name="device_dirs_source_mika">Do تيقن AI sửa</string>
+    <string name="device_dirs_source_tiqan">Do تيقن AI sửa</string>
 </resources>

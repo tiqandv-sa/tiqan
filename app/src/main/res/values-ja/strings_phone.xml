@@ -22,7 +22,7 @@
     <string name="phone_step_a11y_body">スキップしてもかまいません。ペア設定のあと تيقن AI が自分でオンにします。</string>
     <string name="phone_step_a11y_assisted_body">オンにすると、この先の操作は تيقن AI がタップします。</string>
     <string name="phone_step_a11y_confirm_body">تيقن AI のユーザー補助はオンです。</string>
-    <string name="phone_setup_mika_working">تيقن AI が操作中…</string>
+    <string name="phone_setup_tiqan_working">تيقن AI が操作中…</string>
     <string name="phone_setup_confirm_prompt">Android の確認を承認してください</string>
     <string name="phone_assist_failed">自動で完了できませんでした。手動で操作してください。</string>
     <string name="phone_step_a11y_action">オンにする</string>
@@ -85,7 +85,7 @@
     <string name="fail_revoked">ペア設定の期限が切れました</string>
     <string name="fail_revoked_body">長期間使わなかったためシステムが取り消したか、削除された可能性があります。もう一度ペア設定してください。「開発者向けオプション」で「adb 認証のタイムアウトを無効にする」をオンにすると、次からは期限切れになりません。</string>
     <string name="fail_key_unreadable">ペア設定のキーを読み取れません</string>
-    <string name="fail_key_unreadable_body">تيقن AI がペア設定に使ったキーを読み取れなくなりました。もう一度ペア設定してください。تيقن AI が新しいキーを作ります。「ペア設定したデバイス」にある古い「mika@…」は削除してかまいません。</string>
+    <string name="fail_key_unreadable_body">تيقن AI がペア設定に使ったキーを読み取れなくなりました。もう一度ペア設定してください。تيقن AI が新しいキーを作ります。「ペア設定したデバイス」にある古い「tiqan@…」は削除してかまいません。</string>
     <string name="fail_helper">接続しましたが、準備できませんでした</string>
     <string name="fail_helper_body">たいてい、やり直すと直ります。</string>
     <string name="fail_unknown">問題が発生しました</string>

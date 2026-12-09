@@ -32,7 +32,7 @@
     <string name="export_warnings">No se pudieron incluir %1$d elementos.</string>
     <string name="export_filename_fallback">Conversación de تيقن AI</string>
     <string name="export_label_user">Usuario</string>
-    <string name="export_label_mika">تيقن AI</string>
+    <string name="export_label_tiqan">تيقن AI</string>
     <string name="export_label_steer">Mensaje durante la tarea</string>
     <string name="export_label_answer">Respuesta</string>
     <string name="export_label_tool_steps">Pasos de herramientas</string>

@@ -33,7 +33,7 @@
     <string name="export_filename_fallback">تيقن AI 对话</string>
 
     <string name="export_label_user">用户</string>
-    <string name="export_label_mika">تيقن AI</string>
+    <string name="export_label_tiqan">تيقن AI</string>
     <string name="export_label_steer">任务中途的话</string>
     <string name="export_label_answer">回答</string>
     <string name="export_label_tool_steps">工具步骤</string>

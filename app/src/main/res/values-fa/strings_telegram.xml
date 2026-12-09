@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">راه‌اندازی سریع</string>
     <string name="telegram_setup_guide_note">هر کاربر ربات خصوصی خود را اجرا می‌کند تا پیام‌ها هرگز از سرور مشترک عبور نکنند.</string>
     <string name="telegram_step1_title">1. ساخت ربات با @BotFather</string>
-    <string name="telegram_step1_sub">باز کردن را بزنید (‎/newbot خودکار کپی می‌شود)، آن را به ‎@BotFather بفرستید، یک نام و سپس یک نام کاربری یکتا با پایان ‎_bot (مثلاً my_mika_bot) انتخاب کنید.</string>
+    <string name="telegram_step1_sub">باز کردن را بزنید (‎/newbot خودکار کپی می‌شود)، آن را به ‎@BotFather بفرستید، یک نام و سپس یک نام کاربری یکتا با پایان ‎_bot (مثلاً my_tiqan_bot) انتخاب کنید.</string>
     <string name="telegram_open_botfather">باز کردن</string>
     <string name="telegram_step2_title">2. کپی توکن HTTP API</string>
     <string name="telegram_step2_sub">توکن API که ‎@BotFather می‌فرستد را کپی و پایین جای‌گذاری کنید و «تأیید و جفت‌سازی» را بزنید.</string>

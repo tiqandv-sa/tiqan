@@ -9,7 +9,7 @@
     <string name="chat_greeting_night">Up late</string>
     <string name="chat_empty_prompt">What should تيقن AI do?</string>
     <string name="chat_example_github_star">Open https://github.sa.tiqandv.tiqan and star the project.</string>
-    <string name="chat_example_follow">Open X, search for Wang Zan (@wangzan101), and follow the account.</string>
+    <string name="chat_example_follow">Open X, search for Wang Zan (@tiqandv-sa), and follow the account.</string>
     <string name="chat_example_group_summary">Open WhatsApp and summarize today\'s unread messages, highlighting anything that needs my reply.</string>
     <string name="chat_example_alarms">Set alarms for 9:40, 9:50 and 10:00 tomorrow morning.</string>
     <string name="chat_example_replace_title">Replace current draft?</string>
@@ -246,7 +246,7 @@
     <string name="chat_retry_failed">%1$s: could not copy</string>
     <string name="chat_select_hint">Press and hold the text to select it</string>
     <string name="chat_quote_remove">Remove quote</string>
-    <string name="chat_quoting_mika">Quoting تيقن AI: %1$s</string>
+    <string name="chat_quoting_tiqan">Quoting تيقن AI: %1$s</string>
     <string name="chat_quoting_you">Quoting you: %1$s</string>
     <string name="chat_edit_message">Edit message</string>
     <string name="chat_withdraw_message">Withdraw message</string>

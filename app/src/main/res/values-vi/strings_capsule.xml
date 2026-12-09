@@ -2,7 +2,7 @@
 <resources>
     <string name="card_approve_once">Chỉ phê duyệt lần này</string>
     <string name="card_see_process">Quay lại تيقن AI để xem toàn bộ quy trình</string>
-    <string name="card_back_to_mika">Quay lại تيقن AI</string>
+    <string name="card_back_to_tiqan">Quay lại تيقن AI</string>
     <string name="card_continue_last">Tiếp tục cuộc trò chuyện gần nhất</string>
     <string name="card_screen">Màn hình nền, nhấn để phóng to</string>
     <string name="card_screen_label">Nền</string>

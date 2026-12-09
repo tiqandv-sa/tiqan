@@ -12,7 +12,7 @@ import java.io.File
 class PackageDependencyTest {
     private val core = File("src/main/kotlin/sa/tiqandv/tiqan/core")
     private val app = File("../app/src/main/java/sa/tiqandv/tiqan")
-    private val ref = Regex("""com\.wangzan101\.mika\.(core\.)?(cap\.([a-z0-9_]+)|assembly|screen\.uistate)\b""")
+    private val ref = Regex("""com\.tiqandv-sa\.mika\.(core\.)?(cap\.([a-z0-9_]+)|assembly|screen\.uistate)\b""")
 
     private class Use(val file: File, val line: Int, val text: String, val target: String)
 

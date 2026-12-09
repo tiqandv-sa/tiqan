@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">手機目錄線索</string>
     <string name="device_dirs_source_preset">系統預設</string>
     <string name="device_dirs_source_user">使用者填寫</string>
-    <string name="device_dirs_source_mika">تيقن AI 更新</string>
+    <string name="device_dirs_source_tiqan">تيقن AI 更新</string>
 </resources>

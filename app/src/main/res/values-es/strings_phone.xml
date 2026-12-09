@@ -22,7 +22,7 @@
     <string name="phone_step_a11y_body">Puedes omitirlo: تيقن AI la activa tras vincular.</string>
     <string name="phone_step_a11y_assisted_body">Cuando esté activada, تيقن AI hará por ti los siguientes pasos.</string>
     <string name="phone_step_a11y_confirm_body">La accesibilidad de تيقن AI está activada.</string>
-    <string name="phone_setup_mika_working">تيقن AI está trabajando…</string>
+    <string name="phone_setup_tiqan_working">تيقن AI está trabajando…</string>
     <string name="phone_setup_confirm_prompt">Confirma el aviso de Android</string>
     <string name="phone_assist_failed">No se pudo completar automáticamente. Hazlo manualmente.</string>
     <string name="phone_step_a11y_action">Activar</string>
@@ -85,7 +85,7 @@
     <string name="fail_revoked">La vinculación caducó</string>
     <string name="fail_revoked_body">Puede que el sistema la revocara tras mucho tiempo sin uso, o que se eliminara. Basta con vincular de nuevo. Activa “Desactivar tiempo de espera de autorización de adb” en las Opciones de desarrollador para que no vuelva a caducar.</string>
     <string name="fail_key_unreadable">No se puede leer la clave de vinculación</string>
-    <string name="fail_key_unreadable_body">تيقن AI ya no puede leer la clave que usó para vincular. Vincula de nuevo una vez; تيقن AI creará una clave nueva y podrás quitar la antigua entrada “mika@…” de Dispositivos vinculados.</string>
+    <string name="fail_key_unreadable_body">تيقن AI ya no puede leer la clave que usó para vincular. Vincula de nuevo una vez; تيقن AI creará una clave nueva y podrás quitar la antigua entrada “tiqan@…” de Dispositivos vinculados.</string>
     <string name="fail_helper">Conectado, pero no se pudo preparar</string>
     <string name="fail_helper_body">Reintentarlo suele solucionarlo.</string>
     <string name="fail_unknown">Algo salió mal</string>

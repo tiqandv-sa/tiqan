@@ -53,7 +53,7 @@ class DocsConsistencyTest {
 
     /** 从本仓库以外的包导入过的名字:`import a.b.C.D` 里第一段以后的每一段(C、D)。 */
     private val outsideImportNames: Set<String> by lazy {
-        Regex("""(?m)^import\s+(?!com\.wangzan101\.mika\.)([\w.]+)""").findAll(sourceText)
+        Regex("""(?m)^import\s+(?!com\.tiqandv-sa\.mika\.)([\w.]+)""").findAll(sourceText)
             .flatMap { it.groupValues[1].split('.').drop(1) }.filter { it.isNotEmpty() }.toSet()
     }
 

@@ -9,7 +9,7 @@
     <string name="chat_greeting_night">Не спится?</string>
     <string name="chat_empty_prompt">Что поручить تيقن AI?</string>
     <string name="chat_example_github_star">Открой https://github.sa.tiqandv.tiqan и поставь звезду этому проекту.</string>
-    <string name="chat_example_follow">Открой X, найди Wang Zan (@wangzan101) и подпишись на этот аккаунт.</string>
+    <string name="chat_example_follow">Открой X, найди Wang Zan (@tiqandv-sa) и подпишись на этот аккаунт.</string>
     <string name="chat_example_group_summary">Открой WhatsApp и кратко перескажи сегодняшние непрочитанные сообщения, отметив те, на которые нужно ответить.</string>
     <string name="chat_example_alarms">Поставь будильники на завтра на 9:40, 9:50 и 10:00 утра.</string>
     <string name="chat_example_replace_title">Заменить текущий черновик?</string>
@@ -272,7 +272,7 @@
     <string name="chat_retry_failed">%1$s: не удалось скопировать</string>
     <string name="chat_select_hint">Нажмите на текст и удерживайте, чтобы выделить его</string>
     <string name="chat_quote_remove">Убрать цитату</string>
-    <string name="chat_quoting_mika">Цитата تيقن AI: %1$s</string>
+    <string name="chat_quoting_tiqan">Цитата تيقن AI: %1$s</string>
     <string name="chat_quoting_you">Ваша цитата: %1$s</string>
     <string name="chat_edit_message">Изменить сообщение</string>
     <string name="chat_withdraw_message">Отозвать сообщение</string>

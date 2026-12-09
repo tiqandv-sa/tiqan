@@ -1,4 +1,4 @@
-module github.com/wangzan101/Mika/companions/relay
+module github.com/tiqandv-sa/tiqan/companions/relay
 
 go 1.23
 

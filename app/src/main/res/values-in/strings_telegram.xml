@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">Pengaturan cepat</string>
     <string name="telegram_setup_guide_note">Setiap pengguna menjalankan bot pribadinya sendiri sehingga pesan tidak pernah melewati server bersama.</string>
     <string name="telegram_step1_title">1. Buat bot dengan @BotFather</string>
-    <string name="telegram_step1_sub">Ketuk Buka (otomatis menyalin /newbot), kirim ke @BotFather, pilih nama tampilan, lalu pilih username unik berakhiran _bot (misalnya my_mika_bot).</string>
+    <string name="telegram_step1_sub">Ketuk Buka (otomatis menyalin /newbot), kirim ke @BotFather, pilih nama tampilan, lalu pilih username unik berakhiran _bot (misalnya my_tiqan_bot).</string>
     <string name="telegram_open_botfather">Buka</string>
     <string name="telegram_step2_title">2. Salin token HTTP API</string>
     <string name="telegram_step2_sub">Salin token API dari @BotFather, tempel di bawah, lalu ketuk Verifikasi &amp; pasangkan.</string>

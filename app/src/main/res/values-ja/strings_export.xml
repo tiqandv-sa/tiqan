@@ -32,7 +32,7 @@
     <string name="export_warnings">%1$d 件を含められませんでした。</string>
     <string name="export_filename_fallback">تيقن AI の会話</string>
     <string name="export_label_user">ユーザー</string>
-    <string name="export_label_mika">تيقن AI</string>
+    <string name="export_label_tiqan">تيقن AI</string>
     <string name="export_label_steer">タスク中のメッセージ</string>
     <string name="export_label_answer">回答</string>
     <string name="export_label_tool_steps">ツール手順</string>

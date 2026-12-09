@@ -34,7 +34,7 @@
     <string name="export_filename_fallback">تيقن AI konuşması</string>
 
     <string name="export_label_user">Kullanıcı</string>
-    <string name="export_label_mika">تيقن AI</string>
+    <string name="export_label_tiqan">تيقن AI</string>
     <string name="export_label_steer">Görev sırasındaki mesaj</string>
     <string name="export_label_answer">Yanıt</string>
     <string name="export_label_tool_steps">Araç adımları</string>

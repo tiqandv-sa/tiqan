@@ -32,7 +32,7 @@
     <string name="export_warnings">%1$d개 항목을 포함하지 못했습니다.</string>
     <string name="export_filename_fallback">تيقن AI 대화</string>
     <string name="export_label_user">사용자</string>
-    <string name="export_label_mika">تيقن AI</string>
+    <string name="export_label_tiqan">تيقن AI</string>
     <string name="export_label_steer">작업 중 메시지</string>
     <string name="export_label_answer">답변</string>
     <string name="export_label_tool_steps">도구 단계</string>

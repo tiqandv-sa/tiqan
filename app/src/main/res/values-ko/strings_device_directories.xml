@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">폴더 힌트</string>
     <string name="device_dirs_source_preset">기본 설정</string>
     <string name="device_dirs_source_user">내가 수정함</string>
-    <string name="device_dirs_source_mika">تيقن AI가 수정함</string>
+    <string name="device_dirs_source_tiqan">تيقن AI가 수정함</string>
 </resources>

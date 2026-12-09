@@ -22,7 +22,7 @@
     <string name="phone_step_a11y_body">Boleh dilewati: تيقن AI mengaktifkannya sendiri setelah dipasangkan.</string>
     <string name="phone_step_a11y_assisted_body">Setelah aktif, تيقن AI mengetuk langkah berikutnya untuk Anda.</string>
     <string name="phone_step_a11y_confirm_body">Aksesibilitas تيقن AI sudah aktif.</string>
-    <string name="phone_setup_mika_working">تيقن AI sedang bekerja…</string>
+    <string name="phone_setup_tiqan_working">تيقن AI sedang bekerja…</string>
     <string name="phone_setup_confirm_prompt">Konfirmasi permintaan Android</string>
     <string name="phone_assist_failed">Tidak bisa selesai otomatis. Silakan lakukan manual.</string>
     <string name="phone_step_a11y_action">Aktifkan</string>
@@ -85,7 +85,7 @@
     <string name="fail_revoked">Pemasangan kedaluwarsa</string>
     <string name="fail_revoked_body">Sistem mungkin mencabutnya setelah lama tidak dipakai, atau pemasangannya dihapus. Cukup pasangkan lagi. Aktifkan “Nonaktifkan waktu tunggu otorisasi adb” di Opsi developer agar tidak kedaluwarsa lagi.</string>
     <string name="fail_key_unreadable">Kunci pemasangan tidak bisa dibaca</string>
-    <string name="fail_key_unreadable_body">تيقن AI tidak bisa lagi membaca kunci yang dipakai untuk memasangkan. Pasangkan sekali lagi; تيقن AI akan membuat kunci baru dan entri lama “mika@…” di Perangkat terpasang bisa dihapus.</string>
+    <string name="fail_key_unreadable_body">تيقن AI tidak bisa lagi membaca kunci yang dipakai untuk memasangkan. Pasangkan sekali lagi; تيقن AI akan membuat kunci baru dan entri lama “tiqan@…” di Perangkat terpasang bisa dihapus.</string>
     <string name="fail_helper">Tersambung, tetapi belum bisa bersiap</string>
     <string name="fail_helper_body">Mencoba ulang biasanya menyelesaikannya.</string>
     <string name="fail_unknown">Terjadi kesalahan</string>

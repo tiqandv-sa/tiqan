@@ -55,8 +55,8 @@
     <string name="browser_home">Başlangıç sayfası</string>
     <string name="share">Paylaş</string>
     <string name="more">Daha fazla</string>
-    <string name="browser_login_for_mika">تيقن AI için oturum aç</string>
-    <string name="browser_login_for_mika_sub">" · تيقن AI\'nın görevler için kullandığı %1$s sürümünü açar; oturum açtığınızda تيقن AI da onu kullanabilir"</string>
+    <string name="browser_login_for_tiqan">تيقن AI için oturum aç</string>
+    <string name="browser_login_for_tiqan_sub">" · تيقن AI\'nın görevler için kullandığı %1$s sürümünü açar; oturum açtığınızda تيقن AI da onu kullanabilir"</string>
     <string name="browser_mobile">Mobil</string>
     <string name="browser_copy_link">Bağlantıyı kopyala</string>
     <string name="browser_open_outside">Başka bir tarayıcıda aç</string>

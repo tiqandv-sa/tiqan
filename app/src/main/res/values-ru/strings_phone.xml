@@ -22,7 +22,7 @@
     <string name="phone_step_a11y_body">Можно пропустить: تيقن AI включит их сама после сопряжения.</string>
     <string name="phone_step_a11y_assisted_body">После включения следующие шаги تيقن AI пройдёт за вас.</string>
     <string name="phone_step_a11y_confirm_body">Специальные возможности для تيقن AI включены.</string>
-    <string name="phone_setup_mika_working">تيقن AI выполняет настройку…</string>
+    <string name="phone_setup_tiqan_working">تيقن AI выполняет настройку…</string>
     <string name="phone_setup_confirm_prompt">Подтвердите запрос Android</string>
     <string name="phone_assist_failed">Не удалось сделать автоматически. Сделайте вручную.</string>
     <string name="phone_step_a11y_action">Включить</string>
@@ -85,7 +85,7 @@
     <string name="fail_revoked">Сопряжение истекло</string>
     <string name="fail_revoked_body">Возможно, система отозвала его после долгого простоя, или оно было удалено. Просто выполните сопряжение заново. Включите в разделе «Для разработчиков» пункт «Отключить тайм-аут авторизации adb», чтобы оно больше не истекало.</string>
     <string name="fail_key_unreadable">Не удаётся прочитать ключ сопряжения</string>
-    <string name="fail_key_unreadable_body">تيقن AI больше не может прочитать ключ, использованный при сопряжении. Выполните сопряжение ещё раз: تيقن AI создаст новый ключ, а старую запись «mika@…» в списке сопряжённых устройств можно удалить.</string>
+    <string name="fail_key_unreadable_body">تيقن AI больше не может прочитать ключ, использованный при сопряжении. Выполните сопряжение ещё раз: تيقن AI создаст новый ключ, а старую запись «tiqan@…» в списке сопряжённых устройств можно удалить.</string>
     <string name="fail_helper">Подключено, но подготовиться не удалось</string>
     <string name="fail_helper_body">Обычно помогает повторная попытка.</string>
     <string name="fail_unknown">Что-то пошло не так</string>

@@ -22,7 +22,7 @@
     <string name="phone_step_a11y_body">Có thể bỏ qua: تيقن AI tự bật sau khi ghép nối.</string>
     <string name="phone_step_a11y_assisted_body">Bật xong, تيقن AI sẽ nhấn giúp bạn các bước tiếp theo.</string>
     <string name="phone_step_a11y_confirm_body">Hỗ trợ tiếp cận của تيقن AI đã bật.</string>
-    <string name="phone_setup_mika_working">تيقن AI đang thao tác…</string>
+    <string name="phone_setup_tiqan_working">تيقن AI đang thao tác…</string>
     <string name="phone_setup_confirm_prompt">Xác nhận lời nhắc của Android</string>
     <string name="phone_assist_failed">Không tự hoàn tất được. Hãy làm thủ công.</string>
     <string name="phone_step_a11y_action">Bật</string>
@@ -85,7 +85,7 @@
     <string name="fail_revoked">Ghép nối đã hết hạn</string>
     <string name="fail_revoked_body">Hệ thống có thể đã thu hồi sau một thời gian dài không sử dụng, hoặc nó đã bị xóa. Chỉ cần ghép nối lại. Hãy bật “Tắt thời gian chờ ủy quyền adb” trong Tùy chọn nhà phát triển để nó không hết hạn nữa.</string>
     <string name="fail_key_unreadable">Không thể đọc khóa ghép nối</string>
-    <string name="fail_key_unreadable_body">تيقن AI không còn đọc được khóa đã dùng để ghép nối. Hãy ghép nối lại một lần; تيقن AI sẽ tạo khóa mới và mục “mika@…” cũ trong Thiết bị đã ghép nối có thể bị xóa.</string>
+    <string name="fail_key_unreadable_body">تيقن AI không còn đọc được khóa đã dùng để ghép nối. Hãy ghép nối lại một lần; تيقن AI sẽ tạo khóa mới và mục “tiqan@…” cũ trong Thiết bị đã ghép nối có thể bị xóa.</string>
     <string name="fail_helper">Đã kết nối, nhưng chưa sẵn sàng được</string>
     <string name="fail_helper_body">Thử lại thường sẽ khắc phục được.</string>
     <string name="fail_unknown">Đã xảy ra lỗi</string>

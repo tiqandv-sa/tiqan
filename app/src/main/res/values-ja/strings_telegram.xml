@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">クイックセットアップ</string>
     <string name="telegram_setup_guide_note">各ユーザーが専用のプライベート Bot を運用するため、メッセージが共有サーバーを経由することはありません。</string>
     <string name="telegram_step1_title">1. @BotFather で Bot を作成</string>
-    <string name="telegram_step1_sub">「開く」を押すと /newbot がコピーされます。@BotFather に送り、表示名と _bot で終わる一意のユーザー名（例: my_mika_bot）を決めてください。</string>
+    <string name="telegram_step1_sub">「開く」を押すと /newbot がコピーされます。@BotFather に送り、表示名と _bot で終わる一意のユーザー名（例: my_tiqan_bot）を決めてください。</string>
     <string name="telegram_open_botfather">開く</string>
     <string name="telegram_step2_title">2. HTTP API トークンをコピー</string>
     <string name="telegram_step2_sub">@BotFather から届いた API トークンをコピーして下に貼り付け、「確認してペアリング」を押します。</string>

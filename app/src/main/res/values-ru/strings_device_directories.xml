@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">Подсказки о папках</string>
     <string name="device_dirs_source_preset">Предустановлено</string>
     <string name="device_dirs_source_user">Изменено вами</string>
-    <string name="device_dirs_source_mika">Изменено تيقن AI</string>
+    <string name="device_dirs_source_tiqan">Изменено تيقن AI</string>
 </resources>

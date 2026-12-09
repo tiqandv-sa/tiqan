@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">واگرد این مورد</string>
     <string name="miniapp_ui_undone">واگرد شد</string>
     <string name="miniapp_ui_empty">هنوز داده‌ای نیست</string>
-    <string name="miniapp_ui_by_mika">افزوده‌ی تيقن AI</string>
+    <string name="miniapp_ui_by_tiqan">افزوده‌ی تيقن AI</string>
     <string name="miniapp_ui_auto">افزوده‌ی خودکار</string>
     <string name="miniapp_ui_imported">وارد شده</string>
     <string name="miniapp_ui_asked">به تيقن AI سپرده شد</string>
@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">برای سپردن این به تيقن AI روی یک دکمه بزنید</string>
     <string name="miniapp_ui_busy">درخواست قبلی هنوز در حال انجام است، کمی بعد دوباره امتحان کنید</string>
     <string name="miniapp_ui_ai_timeout">پاسخی به‌موقع نرسید، دوباره امتحان کنید</string>
-    <string name="miniapp_ask_mika">از تيقن AI بپرس</string>
+    <string name="miniapp_ask_tiqan">از تيقن AI بپرس</string>
     <string name="miniapp_edit">تغییر بده</string>
     <string name="miniapp_ask_about">"درباره‌ی %1$s: "</string>
     <string name="miniapp_suggestion">پیشنهاد تيقن AI: %1$s</string>
@@ -97,7 +97,7 @@
     <string name="miniapp_log_empty">هنوز تغییری ثبت نشده است.</string>
     <string name="miniapp_log_note">۱۰۰ تغییر اخیر؛ تاریخچه ۳۰ روز نگه داشته می‌شود.</string>
     <string name="miniapp_log_by_you">شما</string>
-    <string name="miniapp_log_by_mika">تيقن AI</string>
+    <string name="miniapp_log_by_tiqan">تيقن AI</string>
     <string name="miniapp_log_by_computer">رایانه</string>
     <string name="miniapp_log_by_feed">منبع داده</string>
     <string name="miniapp_log_by_script">اسکریپت</string>

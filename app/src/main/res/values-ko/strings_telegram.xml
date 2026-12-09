@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">빠른 설정</string>
     <string name="telegram_setup_guide_note">각 사용자가 개인 Telegram 봇을 실행하므로 메시지가 공유 서버를 거치지 않습니다.</string>
     <string name="telegram_step1_title">1. @BotFather로 봇 만들기</string>
-    <string name="telegram_step1_sub">열기를 누르면 /newbot이 복사됩니다. @BotFather에게 보내 표시 이름을 정한 뒤 _bot으로 끝나는 고유 사용자 이름(예: my_mika_bot)을 입력하세요.</string>
+    <string name="telegram_step1_sub">열기를 누르면 /newbot이 복사됩니다. @BotFather에게 보내 표시 이름을 정한 뒤 _bot으로 끝나는 고유 사용자 이름(예: my_tiqan_bot)을 입력하세요.</string>
     <string name="telegram_open_botfather">열기</string>
     <string name="telegram_step2_title">2. HTTP API 토큰 복사</string>
     <string name="telegram_step2_sub">@BotFather가 보내준 API 토큰을 복사해 아래에 붙여넣고 확인 및 페어링을 누르세요.</string>

@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">フォルダの手がかり</string>
     <string name="device_dirs_source_preset">プリセット</string>
     <string name="device_dirs_source_user">あなたが編集</string>
-    <string name="device_dirs_source_mika">تيقن AI が編集</string>
+    <string name="device_dirs_source_tiqan">تيقن AI が編集</string>
 </resources>

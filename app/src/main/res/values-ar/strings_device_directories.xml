@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">تلميحات المجلدات</string>
     <string name="device_dirs_source_preset">إعداد مسبق</string>
     <string name="device_dirs_source_user">عدّلته أنت</string>
-    <string name="device_dirs_source_mika">عدّلته تيقن AI</string>
+    <string name="device_dirs_source_tiqan">عدّلته تيقن AI</string>
 </resources>

@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">Desfazer este</string>
     <string name="miniapp_ui_undone">Desfeito</string>
     <string name="miniapp_ui_empty">Ainda não há dados</string>
-    <string name="miniapp_ui_by_mika">Adicionado pelo تيقن AI</string>
+    <string name="miniapp_ui_by_tiqan">Adicionado pelo تيقن AI</string>
     <string name="miniapp_ui_auto">Adicionado automaticamente</string>
     <string name="miniapp_ui_imported">Importado</string>
     <string name="miniapp_ui_asked">Enviado ao تيقن AI</string>
@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">Toque em um botão para enviar ao تيقن AI</string>
     <string name="miniapp_ui_busy">Ainda processando o anterior; tente novamente em instantes</string>
     <string name="miniapp_ui_ai_timeout">Sem resposta a tempo; tente novamente</string>
-    <string name="miniapp_ask_mika">Perguntar ao تيقن AI</string>
+    <string name="miniapp_ask_tiqan">Perguntar ao تيقن AI</string>
     <string name="miniapp_edit">Modificar</string>
     <string name="miniapp_ask_about">"Sobre %1$s: "</string>
     <string name="miniapp_suggestion">O تيقن AI sugere: %1$s</string>
@@ -97,7 +97,7 @@
     <string name="miniapp_log_empty">Nenhuma alteração registrada ainda.</string>
     <string name="miniapp_log_note">As últimas 100 alterações; o registro fica guardado por 30 dias.</string>
     <string name="miniapp_log_by_you">Você</string>
-    <string name="miniapp_log_by_mika">تيقن AI</string>
+    <string name="miniapp_log_by_tiqan">تيقن AI</string>
     <string name="miniapp_log_by_computer">Computador</string>
     <string name="miniapp_log_by_feed">Fonte de dados</string>
     <string name="miniapp_log_by_script">Script</string>

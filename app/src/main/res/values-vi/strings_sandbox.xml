@@ -11,7 +11,7 @@
     <string name="install_no_space">Không đủ dung lượng: cần %1$d MB (còn trống %2$d MB)</string>
     <string name="install_cannot_start">Môi trường không khởi động được: %1$s</string>
     <string name="install_exit_code">mã thoát %1$d</string>
-    <string name="install_no_client">Thiếu lệnh mika (gói chưa hoàn chỉnh)</string>
+    <string name="install_no_client">Thiếu lệnh tiqan (gói chưa hoàn chỉnh)</string>
     <string name="sandbox_resetting">Đang đặt lại</string>
     <string name="sandbox_reset_failed">Đặt lại thất bại: %1$s</string>
     <string name="sandbox_incomplete">Tệp môi trường chưa hoàn chỉnh; bạn có thể đặt lại trong Cài đặt → Nâng cao</string>

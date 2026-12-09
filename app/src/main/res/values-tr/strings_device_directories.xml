@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">Klasör ipuçları</string>
     <string name="device_dirs_source_preset">Ön ayar</string>
     <string name="device_dirs_source_user">Sizin düzenlediğiniz</string>
-    <string name="device_dirs_source_mika">تيقن AI\'nın düzenlediği</string>
+    <string name="device_dirs_source_tiqan">تيقن AI\'nın düzenlediği</string>
 </resources>

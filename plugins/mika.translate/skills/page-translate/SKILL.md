@@ -1,11 +1,11 @@
 ---
 name: page-translate
-description: 把 Mika 浏览器里正在看的外文网页翻译成用户要的语言（默认简体中文，也可繁体、英文、日文、韩语或任何其他语言）。用户说「翻译这页」「这页写的什么，翻一下」「翻成英文」「转成繁体」「把这段外文翻一下」时用。也用于只翻译用户选中的一小段文字。
+description: 把 Tiqan 浏览器里正在看的外文网页翻译成用户要的语言（默认简体中文，也可繁体、英文、日文、韩语或任何其他语言）。用户说「翻译这页」「这页写的什么，翻一下」「翻成英文」「转成繁体」「把这段外文翻一下」时用。也用于只翻译用户选中的一小段文字。
 ---
 
 # 页面翻译
 
-插件 `mika.translate` 已经装好。工具 `plugin_mika_translate_translate`（在本任务里第一次调用时要用户点头一次）负责切段与翻译，
+插件 `tiqan.translate` 已经装好。工具 `plugin_tiqan_translate_translate`（在本任务里第一次调用时要用户点头一次）负责切段与翻译，
 技能只负责「读页 → 翻 → 怎么摆给用户看」这一步。
 
 ## 一、先读页面
@@ -34,7 +34,7 @@ description: 把 Mika 浏览器里正在看的外文网页翻译成用户要的�
 不要自己把语言名翻成英文再传；用户怎么说的就怎么传，脚本会自己归一化（简繁、日韩英都有别名，
 其他语言原样交给模型认）。用户没提语言、也没配默认时才是简体中文。
 
-调用 `plugin_mika_translate_translate`：
+调用 `plugin_tiqan_translate_translate`：
 
 - `text`：页面正文，**整段原样传**（不用自己切，插件会按自然边界切段，一段一次接口调用）。
 - `target`：按上面「先定目标语言」的规则填；用户没说才留空（脚本回落 `MIKA_TRANSLATE_TARGET`，再回落简体中文）。
@@ -74,5 +74,5 @@ description: 把 Mika 浏览器里正在看的外文网页翻译成用户要的�
 
 - 用户说「存下来方便以后看」→ 把译文写到 `write_file` 的工作区文件，回复里给文件名。
 - 同一页反复翻 → 提醒他「这页刚翻过」，把上次的结果直接给。
-- 用户问「怎么让它翻得更快/不走对话」→ 调 `plugin_mika_translate_translate_setup`，把里面的三个环境变量念给他。
-- 用户问「能翻译哪些语言」「怎么改默认语言」→ 调 `plugin_mika_translate_translate_languages`，按里面的说法回答。
+- 用户问「怎么让它翻得更快/不走对话」→ 调 `plugin_tiqan_translate_translate_setup`，把里面的三个环境变量念给他。
+- 用户问「能翻译哪些语言」「怎么改默认语言」→ 调 `plugin_tiqan_translate_translate_languages`，按里面的说法回答。

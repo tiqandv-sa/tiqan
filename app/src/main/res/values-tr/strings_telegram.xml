@@ -22,7 +22,7 @@
     <string name="telegram_setup_guide_label">Hızlı kurulum</string>
     <string name="telegram_setup_guide_note">Her kullanıcı kendi özel Telegram botunu çalıştırır; mesajlar paylaşılan bir sunucudan geçmez.</string>
     <string name="telegram_step1_title">1. @BotFather ile bot oluşturun</string>
-    <string name="telegram_step1_sub">Aç’a dokunun (/newbot otomatik kopyalanır), @BotFather’a gönderin, bir ad seçin ve ardından _bot ile biten benzersiz bir kullanıcı adı belirleyin (ör. my_mika_bot).</string>
+    <string name="telegram_step1_sub">Aç’a dokunun (/newbot otomatik kopyalanır), @BotFather’a gönderin, bir ad seçin ve ardından _bot ile biten benzersiz bir kullanıcı adı belirleyin (ör. my_tiqan_bot).</string>
     <string name="telegram_open_botfather">Aç</string>
     <string name="telegram_step2_title">2. HTTP API belirtecini kopyalayın</string>
     <string name="telegram_step2_sub">@BotFather’ın verdiği API token’ını kopyalayıp aşağıya yapıştırın ve Doğrula ve eşleştir’e dokunun.</string>

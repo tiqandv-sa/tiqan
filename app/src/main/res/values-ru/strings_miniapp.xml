@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">Отменить эту запись</string>
     <string name="miniapp_ui_undone">Отменено</string>
     <string name="miniapp_ui_empty">Данных пока нет</string>
-    <string name="miniapp_ui_by_mika">Добавлено تيقن AI</string>
+    <string name="miniapp_ui_by_tiqan">Добавлено تيقن AI</string>
     <string name="miniapp_ui_auto">Добавлено автоматически</string>
     <string name="miniapp_ui_imported">Импортировано</string>
     <string name="miniapp_ui_asked">Передано تيقن AI</string>
@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">Нажмите кнопку, чтобы передать это تيقن AI</string>
     <string name="miniapp_ui_busy">Предыдущий запрос ещё выполняется, попробуйте чуть позже</string>
     <string name="miniapp_ui_ai_timeout">Ответ не пришёл вовремя, попробуйте ещё раз</string>
-    <string name="miniapp_ask_mika">Спросить تيقن AI</string>
+    <string name="miniapp_ask_tiqan">Спросить تيقن AI</string>
     <string name="miniapp_edit">Изменить</string>
     <string name="miniapp_ask_about">"О «%1$s»: "</string>
     <string name="miniapp_suggestion">تيقن AI предлагает: %1$s</string>
@@ -97,7 +97,7 @@
     <string name="miniapp_log_empty">Изменений пока нет.</string>
     <string name="miniapp_log_note">Последние 100 изменений; журнал хранится 30 дней.</string>
     <string name="miniapp_log_by_you">Вы</string>
-    <string name="miniapp_log_by_mika">تيقن AI</string>
+    <string name="miniapp_log_by_tiqan">تيقن AI</string>
     <string name="miniapp_log_by_computer">Компьютер</string>
     <string name="miniapp_log_by_feed">Источник данных</string>
     <string name="miniapp_log_by_script">Скрипт</string>

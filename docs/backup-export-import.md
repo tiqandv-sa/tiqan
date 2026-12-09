@@ -17,8 +17,8 @@ files 目录和 SharedPreferences 里除下面列出的目录以外的全部内�
 - 服务商和模型密钥、聊天、人格、技能、记忆、工作流、保存的清单、任务运行记录（不含截图）、主动服务数据、定时计划。
 - 小应用及其数据（导出前先把每个小应用的数据库写回磁盘）。
 - 绑定的渠道账号：微信、Telegram、Discord、Slack。
-- 连接用的凭据：电脑连 Mika MCP 服务用的 token、中转配对、MCP 服务器的凭据、网络代理和容器代理设置。
-- 设备解锁凭据（设过的话，Mika 用来解锁手机的 PIN 或密码）和项目环境变量。
+- 连接用的凭据：电脑连 Tiqan MCP 服务用的 token、中转配对、MCP 服务器的凭据、网络代理和容器代理设置。
+- 设备解锁凭据（设过的话，Tiqan 用来解锁手机的 PIN 或密码）和项目环境变量。
 - 设置，包括联网搜索/网页读取的密钥、语音账号、通话记录和通话设置、短信登录授权、设备目录设置和 App 语言。
 
 以上内容在 ZIP 里都是明文。
@@ -40,7 +40,7 @@ files 目录和 SharedPreferences 里除下面列出的目录以外的全部内�
 ## 限制
 
 - **128 MB 上限。** 导出的数据超过 128 MB 时报错停止；导入也拒绝内容超过 128 MB 的 ZIP（写入任何东西之前要把整个备份读进内存校验）。
-- **拒绝更新版本的备份。** 比当前安装更新的 Mika 导出的备份不导入，页面提示先升级 Mika。格式版本不认识的备份也拒绝。
+- **拒绝更新版本的备份。** 比当前安装更新的 Tiqan 导出的备份不导入，页面提示先升级 Tiqan。格式版本不认识的备份也拒绝。
 - **全部替换。** 这台安装上已有聊天或服务商时，导入要确认「全部替换」；备份里没有的文件会被删掉（上面不备份的目录除外）。
 
 ZIP 里所有密钥都是明文。页面提醒用户妥善保管、不要分享、导入后删除。不会上传到任何地方。
@@ -51,7 +51,7 @@ ZIP 里所有密钥都是明文。页面提醒用户妥善保管、不要分享�
 
 ## 代码
 
-- `app/src/main/java/com/wangzan101/mika/backup/BackupEngine.kt`：ZIP 引擎、不备份的目录、加密文件登记、大小上限和清单。纯 JVM，不用 Android API，单测用假的 `KeyCipher` 跑。
-- `app/src/main/java/com/wangzan101/mika/backup/BackupPrefs.kt`：以 base64 密文存的 SharedPreferences 值，以及导出时解密、导入时重新加密的 XML 转换。
-- `app/src/main/java/com/wangzan101/mika/backup/ui/BackupScreen.kt`：设置页（经系统文件选择器导出；已有数据时导入要确认「全部替换」）。
-- `app/src/test/java/com/wangzan101/mika/backup/BackupEngineTest.kt`：两把不同密钥的往返、损坏的 ZIP、未来的格式版本、覆盖已有数据导入。
+- `app/src/main/java/com/tiqandv-sa/tiqan/backup/BackupEngine.kt`：ZIP 引擎、不备份的目录、加密文件登记、大小上限和清单。纯 JVM，不用 Android API，单测用假的 `KeyCipher` 跑。
+- `app/src/main/java/com/tiqandv-sa/tiqan/backup/BackupPrefs.kt`：以 base64 密文存的 SharedPreferences 值，以及导出时解密、导入时重新加密的 XML 转换。
+- `app/src/main/java/com/tiqandv-sa/tiqan/backup/ui/BackupScreen.kt`：设置页（经系统文件选择器导出；已有数据时导入要确认「全部替换」）。
+- `app/src/test/java/com/tiqandv-sa/tiqan/backup/BackupEngineTest.kt`：两把不同密钥的往返、损坏的 ZIP、未来的格式版本、覆盖已有数据导入。

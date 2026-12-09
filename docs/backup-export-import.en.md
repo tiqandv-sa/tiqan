@@ -29,9 +29,9 @@ directories listed below. That covers:
 - Mini apps and their data (each mini app's database is written back to disk just
   before export).
 - Linked channel accounts: WeChat, Telegram, Discord and Slack.
-- Connection secrets: the token computers use to reach Mika's MCP server, the
+- Connection secrets: the token computers use to reach Tiqan's MCP server, the
   relay pairing, MCP server credentials, and network/container proxy settings.
-- The device unlock credential (the PIN or password Mika uses to unlock the phone,
+- The device unlock credential (the PIN or password Tiqan uses to unlock the phone,
   if you set one) and project environment variables.
 - Settings, including web search/fetch keys, voice/speech accounts, call history and
   settings, SMS login consent, device directory settings, and the app language.
@@ -65,8 +65,8 @@ file that cannot be decrypted fails the whole export.
 - **128 MB cap.** Export stops with an error once the data would exceed 128 MB, and
   import refuses a ZIP whose contents are larger than that (the whole backup is read
   into memory to validate it before anything is written).
-- **Newer backups are refused.** A backup exported by a newer Mika than the one
-  installed is not imported; the screen asks you to update Mika first. A backup with
+- **Newer backups are refused.** A backup exported by a newer Tiqan than the one
+  installed is not imported; the screen asks you to update Tiqan first. A backup with
   an unknown format version is refused too.
 - **Replace all.** When the install already has chats or providers, import needs a
   Replace all confirmation; files that are not in the backup are removed (except the
@@ -84,15 +84,15 @@ accessibility service back on.
 
 ## Code
 
-- `app/src/main/java/com/wangzan101/mika/backup/BackupEngine.kt`: the ZIP
+- `app/src/main/java/com/tiqandv-sa/tiqan/backup/BackupEngine.kt`: the ZIP
   engine, the excluded directories, the encrypted-file registry, the size cap and
   the manifest. Pure JVM, no Android APIs, so unit tests run it with a fake `KeyCipher`.
-- `app/src/main/java/com/wangzan101/mika/backup/BackupPrefs.kt`: the
+- `app/src/main/java/com/tiqandv-sa/tiqan/backup/BackupPrefs.kt`: the
   SharedPreferences values that are stored as base64 ciphertext, and the XML
   transform that decrypts them on export and re-encrypts them on import.
-- `app/src/main/java/com/wangzan101/mika/backup/ui/BackupScreen.kt`: the Settings
+- `app/src/main/java/com/tiqandv-sa/tiqan/backup/ui/BackupScreen.kt`: the Settings
   screen (export via the system file picker, import with a Replace all
   confirmation when data already exists).
-- `app/src/test/java/com/wangzan101/mika/backup/BackupEngineTest.kt`:
+- `app/src/test/java/com/tiqandv-sa/tiqan/backup/BackupEngineTest.kt`:
   round-trip with two different keys, corrupt ZIP, unknown future format
   version, and import over existing data.

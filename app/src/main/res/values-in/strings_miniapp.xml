@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">Urungkan ini</string>
     <string name="miniapp_ui_undone">Diurungkan</string>
     <string name="miniapp_ui_empty">Belum ada data</string>
-    <string name="miniapp_ui_by_mika">Ditambahkan تيقن AI</string>
+    <string name="miniapp_ui_by_tiqan">Ditambahkan تيقن AI</string>
     <string name="miniapp_ui_auto">Ditambahkan otomatis</string>
     <string name="miniapp_ui_imported">Diimpor</string>
     <string name="miniapp_ui_asked">Diserahkan ke تيقن AI</string>
@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">Ketuk tombol untuk menyerahkan ini ke تيقن AI</string>
     <string name="miniapp_ui_busy">Permintaan sebelumnya masih diproses, coba lagi sebentar lagi</string>
     <string name="miniapp_ui_ai_timeout">Tidak ada jawaban tepat waktu, coba lagi</string>
-    <string name="miniapp_ask_mika">Tanya تيقن AI</string>
+    <string name="miniapp_ask_tiqan">Tanya تيقن AI</string>
     <string name="miniapp_edit">Ubah</string>
     <string name="miniapp_ask_about">"Tentang %1$s: "</string>
     <string name="miniapp_suggestion">Saran تيقن AI: %1$s</string>
@@ -97,7 +97,7 @@
     <string name="miniapp_log_empty">Belum ada perubahan yang tercatat.</string>
     <string name="miniapp_log_note">100 perubahan terbaru; log disimpan 30 hari.</string>
     <string name="miniapp_log_by_you">Anda</string>
-    <string name="miniapp_log_by_mika">تيقن AI</string>
+    <string name="miniapp_log_by_tiqan">تيقن AI</string>
     <string name="miniapp_log_by_computer">Komputer</string>
     <string name="miniapp_log_by_feed">Sumber data</string>
     <string name="miniapp_log_by_script">Skrip</string>

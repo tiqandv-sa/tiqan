@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">手机目录线索</string>
     <string name="device_dirs_source_preset">系统预设</string>
     <string name="device_dirs_source_user">用户填写</string>
-    <string name="device_dirs_source_mika">تيقن AI 更新</string>
+    <string name="device_dirs_source_tiqan">تيقن AI 更新</string>
 </resources>

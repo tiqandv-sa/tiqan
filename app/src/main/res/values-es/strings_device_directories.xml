@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">Pistas de carpetas</string>
     <string name="device_dirs_source_preset">Predefinida</string>
     <string name="device_dirs_source_user">Editada por ti</string>
-    <string name="device_dirs_source_mika">Editada por تيقن AI</string>
+    <string name="device_dirs_source_tiqan">Editada por تيقن AI</string>
 </resources>

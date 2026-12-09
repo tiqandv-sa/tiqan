@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">Hoàn tác mục này</string>
     <string name="miniapp_ui_undone">Đã hoàn tác</string>
     <string name="miniapp_ui_empty">Chưa có dữ liệu</string>
-    <string name="miniapp_ui_by_mika">تيقن AI đã thêm</string>
+    <string name="miniapp_ui_by_tiqan">تيقن AI đã thêm</string>
     <string name="miniapp_ui_auto">Tự động thêm</string>
     <string name="miniapp_ui_imported">Đã nhập</string>
     <string name="miniapp_ui_asked">Đã giao cho تيقن AI</string>
@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">Chạm vào nút để giao việc này cho تيقن AI</string>
     <string name="miniapp_ui_busy">Yêu cầu trước vẫn đang xử lý, hãy thử lại sau giây lát</string>
     <string name="miniapp_ui_ai_timeout">Không có phản hồi kịp thời, hãy thử lại</string>
-    <string name="miniapp_ask_mika">Hỏi تيقن AI</string>
+    <string name="miniapp_ask_tiqan">Hỏi تيقن AI</string>
     <string name="miniapp_edit">Sửa</string>
     <string name="miniapp_ask_about">"Về %1$s: "</string>
     <string name="miniapp_suggestion">تيقن AI gợi ý: %1$s</string>
@@ -97,7 +97,7 @@
     <string name="miniapp_log_empty">Chưa có thay đổi nào được ghi.</string>
     <string name="miniapp_log_note">100 thay đổi gần nhất; nhật ký giữ 30 ngày.</string>
     <string name="miniapp_log_by_you">Bạn</string>
-    <string name="miniapp_log_by_mika">تيقن AI</string>
+    <string name="miniapp_log_by_tiqan">تيقن AI</string>
     <string name="miniapp_log_by_computer">Máy tính</string>
     <string name="miniapp_log_by_feed">Nguồn dữ liệu</string>
     <string name="miniapp_log_by_script">Script</string>

@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">Petunjuk folder</string>
     <string name="device_dirs_source_preset">Bawaan</string>
     <string name="device_dirs_source_user">Diedit oleh Anda</string>
-    <string name="device_dirs_source_mika">Diedit oleh تيقن AI</string>
+    <string name="device_dirs_source_tiqan">Diedit oleh تيقن AI</string>
 </resources>
