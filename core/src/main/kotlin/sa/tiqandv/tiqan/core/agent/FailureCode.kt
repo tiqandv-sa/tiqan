@@ -117,81 +117,77 @@ object FailureTexts {
         FailureCode.NoAnswer -> "模型停止了操作,没有给出回答。"
         FailureCode.ToolCallAsText -> "模型的工具调用没有被服务端识别,原样作为文字返回了,没能执行。"
         is FailureCode.ModelException -> "模型调用异常:${code.detail}"
-        is FailureCode.GuardStop -> "已安全停止(${code.code}):${guardWhy(code.why)}。"
-        FailureCode.ModelAuth -> "模型服务拒绝了请求:API Key 无效或没有权限。请在设置里检查 API Key 是否填写正确、是否有权使用该模型。"
-        FailureCode.IllegalHeader -> "API Key 含有无法使用的字符。请在设置 › 模型里只粘贴密钥本身，不要带说明文字、换行或表情。"
-        FailureCode.QuotaExceeded -> "模型账户额度已用完,请检查服务商账户的余额或套餐。"
-        is FailureCode.TaskBudget -> "已达到本任务 ${code.limit} Token 的预算上限,任务没有完成。"
+        is FailureCode.GuardStop -> "تم الإيقاف بأمان (${code.code}): ${guardWhy(code.why)}."
+        FailureCode.ModelAuth -> "رفضت خدمة النموذج الطلب: مفتاح API غير صالح أو بدون صلاحية. تحقق من المفتاح في الإعدادات."
+        FailureCode.IllegalHeader -> "يحتوي مفتاح API على رموز غير صالحة. الصق المفتاح فقط بدون مسافات أو سطور إضافية."
+        FailureCode.QuotaExceeded -> "انتهى رصيد أو حصة حساب النموذج. تحقق من رصيدك لدى مزود الخدمة."
+        is FailureCode.TaskBudget -> "تم الوصول إلى الحد الأقصى (${code.limit} Token) لهذه المهمة ولم تكتمل."
         is FailureCode.DailyBudget ->
-            "服务商「${code.provider}」已达到今天 ${code.limit} Token 的预算上限,任务没有完成。本地日期变更后会自动恢复。"
-        FailureCode.ProactiveBudget -> "主动能力已达到今天的预算上限。本地日期变更后会自动恢复。"
+            "وصل مزود الخدمة «${code.provider}» للحد اليومي (${code.limit} Token). سيتجدد تلقائياً غداً."
+        FailureCode.ProactiveBudget -> "تم استهلاك الحد اليومي للمهام الاستباقية. سيتجدد تلقائياً غداً."
         is FailureCode.ModelNotFound -> {
-            // 404 不一定是模型名不对(地址不对,或网关、中转服务说的别的情况):有原话时照原话说,不断定模型不存在
-            val check = if (code.model.isEmpty()) "请到设置 › 模型检查模型名和 Base URL 是否正确。"
-                else "去设置 › 模型,检查模型名(要填完整的模型 ID,比如 Gemini 的模型名类似 gemini-flash-latest)或改用对应的预设。"
+            val check = "تحقق من اسم النموذج وعنوان الواجهة (Base URL) في الإعدادات › النماذج."
             when {
                 code.detail.isNotEmpty() ->
-                    (if (code.model.isEmpty()) "" else "调用模型「${code.model}」时") +
-                        "服务端回复：${code.detail}。可能是模型名不对，或者服务那边暂时不可用。$check"
-                code.model.isEmpty() -> "找不到该模型,$check"
-                else -> "模型「${code.model}」在这个服务商那里不存在。$check"
+                    (if (code.model.isEmpty()) "" else "عند استدعاء النموذج «${code.model}»: ") +
+                        "رد الخادم: ${code.detail}. $check"
+                code.model.isEmpty() -> "لم يتم العثور على النموذج. $check"
+                else -> "النموذج «${code.model}» غير موجود لدى هذا المزود. $check"
             }
         }
         is FailureCode.ModelNotAvailable ->
-            "模型「${code.model.ifEmpty { "当前模型" }}」这个账号没开通或没权限用。去设置 › 模型换一个模型，或到服务商后台开通。"
+            "النموذج «${code.model.ifEmpty { "الحالي" }}» غير متاح لهذا الحساب أو بدون صلاحية. غيّر النموذج من الإعدادات › النماذج."
         is FailureCode.ToolsUnsupported ->
-            "模型「${code.model.ifEmpty { "当前模型" }}」不支持调用工具,Mika 干活要靠工具。去设置 › 模型换一个会调用工具的模型。"
-        FailureCode.ContextTooLong -> "对话内容超出了模型的上下文长度,请换用上下文更长的模型,或把任务拆小一些。"
-        FailureCode.ContentRefused -> "模型拒绝处理该内容,请调整任务描述或换一个模型。"
+            "النموذج «${code.model.ifEmpty { "الحالي" }}» لا يدعم استدعاء الأدوات. يرجى اختيار نموذج يدعم الأدوات."
+        FailureCode.ContextTooLong -> "تجاوز طول المحادثة الحد الأقصى للنموذج. اختر نموذجاً بسياق أكبر أو ابدأ محادثة جديدة."
+        FailureCode.ContentRefused -> "رفض النموذج معالجة هذا المحتوى. عدّل الطلب أو جرّب نموذجاً آخر."
         is FailureCode.ReasoningEffortRejected ->
-            "模型不接受所选的思考强度。服务端回复：${code.detail}。请到设置 › 模型,把思考强度改为默认或服务端支持的档位。"
+            "النموذج لا يقبل مستوى التفكير المحدد. رد الخادم: ${code.detail}. غيّر مستوى التفكير من الإعدادات."
         is FailureCode.ServiceTierRejected ->
-            "OpenAI 不接受所选的响应速度。" +
-                (if (code.detail.isEmpty()) "" else "服务端回复：${code.detail}。") +
-                "请到设置 › 模型 › 服务商，打开该模型，将响应速度改为默认或其他可用档位。"
-        FailureCode.ModelRateLimited -> "模型服务限流,重试后仍然请求太频繁。请稍后再试,或检查账户的调用频率限制。"
-        FailureCode.Network -> "连接模型服务失败,重试后仍然不通。请检查网络和 Base URL。"
+            "مزود الخدمة لا يقبل مستوى السرعة المحدد." +
+                (if (code.detail.isEmpty()) "" else " رد الخادم: ${code.detail}.")
+        FailureCode.ModelRateLimited -> "الطلبات كثيرة جداً على خدمة النموذج. يرجى المحاولة لاحقاً أو التحقق من حدود حسابك."
+        FailureCode.Network -> "فشل الاتصال بخدمة النموذج بعد إعادة المحاولة. تحقق من الشبكة وعنوان الواجهة."
         FailureCode.ProxyUnreachable ->
-            "连不上网络代理,或代理没有转发这个请求,重试后仍然不通。请检查代理是否开着、设置 › 网络代理 里的地址和端口是否正确;不需要代理时把它清空。"
-        FailureCode.ProxyAuthFailed -> "网络代理拒绝了账号或密码(HTTP 407)。请在设置 › 网络代理 里检查代理地址中的用户名和密码。"
+            "تعذر الاتصال بالبروكسي. تحقق من إعدادات البروكسي في الإعدادات › الشبكة."
+        FailureCode.ProxyAuthFailed -> "رفض البروكسي اسم المستخدم أو كلمة المرور (HTTP 407)."
         is FailureCode.Server ->
-            if (code.detail != null) "模型服务出错(HTTP ${code.status}: ${code.detail}),请稍后再试。"
-            else "模型服务出错(HTTP ${code.status}),请稍后再试。"
+            if (code.detail != null) "خطأ في خادم النموذج (HTTP ${code.status}: ${code.detail})، يرجى المحاولة لاحقاً."
+            else "خطأ في خادم النموذج (HTTP ${code.status})، يرجى المحاولة لاحقاً."
         FailureCode.StreamCut ->
-            "模型的回复还没传完,连接就在上游被断开了,重试后仍然如此。常见原因是网络不稳,或中转服务、网关的空闲超时太短(模型长时间思考时容易碰上)。请稍后再试。"
+            "انقطع الاتصال قبل اكتمال رد النموذج. غالباً بسبب ضعف الشبكة، يرجى المحاولة مجدداً."
         is FailureCode.BadResponse -> {
-            val head = if (code.detail.isEmpty()) "模型返回了无法解析的内容" else "模型返回了无法解析的内容: ${code.detail}"
-            if (code.inStream) "$head。这是模型的流式回复途中出的错,重试后仍然如此,多半是中转服务或服务商暂时出错。请稍后再试,或换一个模型。"
-            else "$head。请检查 Base URL 和接口类型是否匹配。"
+            val head = if (code.detail.isEmpty()) "أرجع النموذج استجابة غير قابلة للقراءة" else "استجابة غير صالحة من النموذج: ${code.detail}"
+            if (code.inStream) "$head. انقطعت الاستجابة أثناء البث، يرجى المحاولة مجدداً."
+            else "$head. تحقق من عنوان الواجهة ونوع البروتوكول."
         }
         FailureCode.ChatGptLimitReached ->
-            "ChatGPT 额度用完了,稍后再试。用量可以在 ChatGPT 设置 › 用量(chatgpt.com/settings/usage)查看;Plus 每 5 小时的额度和其他用 ChatGPT 登录的 App 共用。也可以先换一个模型。"
+            "انتهت حصة ChatGPT المتاحة مؤقتاً. حاول لاحقاً أو اختر نموذجاً آخر."
         is FailureCode.ChatGptNotEligible ->
-            "这个账号不能在其他 App 里用 ChatGPT 额度(需要 Plus 或 Pro,并且所在地区和账号设置允许)。${if (code.detail.isEmpty()) "" else "服务端说明:${code.detail}。"}可以换一个模型。"
-        is FailureCode.SignInExpired -> "${code.account} 登录已失效,请在设置 › 模型里重新用 ${code.account} 登录。"
+            "هذا الحساب غير مؤهل لاستخدام حصة ChatGPT في التطبيقات الأخرى.${if (code.detail.isEmpty()) "" else " (${code.detail})"}"
+        is FailureCode.SignInExpired -> "انتهت جلسة تسجيل الدخول في ${code.account}، يرجى إعادة تسجيل الدخول من الإعدادات."
         is FailureCode.AccountPlanNotAllowed ->
-            "你的 ${code.account} 订阅档位不能用这个接口(HTTP 403)。${if (code.detail.isEmpty()) "" else "服务端说明:${code.detail}。"}可以改用 ${code.account} 的 API Key,或在设置 › 模型里换一个模型。"
+            "باقة اشتراكك في ${code.account} لا تدعم هذه الواجهة (HTTP 403).${if (code.detail.isEmpty()) "" else " (${code.detail})"}"
         is FailureCode.ChainFailed -> {
-            // 主消息是主模型最初的错误,后面附整条链每个模型的状态码与一行摘要(MK-1 第 2 批)
-            val trail = code.trail.joinToString("；") { "「${it.name}」${it.tag}：${it.summary}" }
-            fallback(code.primary) + "本任务把整条备援链都试过了，全部失败：$trail。"
+            val trail = code.trail.joinToString("؛ ") { "«${it.name}»${it.tag}: ${it.summary}" }
+            fallback(code.primary) + " فشلت جميع النماذج الاحتياطية: $trail."
         }
         is FailureCode.GroupUnavailable ->
-            "模型组「${code.group}」没有可用的模型${if (code.detail.isEmpty()) "" else "(${code.detail})"}。请到设置 › 模型检查组成员是否启用、能力是否符合,或稍后再试。"
+            "لا توجد نماذج متاحة في المجموعة «${code.group}»${if (code.detail.isEmpty()) "" else " (${code.detail})"}."
         is FailureCode.GroupExhausted ->
-            "模型组「${code.group}」的模型都达到限额了${if (code.detail.isEmpty()) "" else "(${code.detail})"}。请稍后再试或调整组设置。"
-        FailureCode.Cancelled -> "已取消"
-        FailureCode.Aborted -> "任务异常中断"
+            "وصلت جميع نماذج المجموعة «${code.group}» للحد الأقصى${if (code.detail.isEmpty()) "" else " (${code.detail})"}."
+        FailureCode.Cancelled -> "تم الإلغاء"
+        FailureCode.Aborted -> "توقفت المهمة بشكل غير متوقع"
     }
 
     private fun guardWhy(why: GuardWhy): String = when (why) {
-        GuardWhy.RepeatingAction -> "同一个操作反复执行仍没有效果"
-        GuardWhy.NoProgressUnresponsive -> "读不到这个界面的控件,点击和滑动画面也没有反应,该应用可能不响应 Mika 的自动化操作"
-        GuardWhy.NoProgress -> "操作多次后画面一直没有变化"
-        GuardWhy.ReadLoop -> "页面没有变化,反复读也读不出要找的内容"
-        GuardWhy.TooManyFailures -> "操作连续失败"
-        GuardWhy.SandboxLoop -> "同一条命令原样重复仍然失败"
-        GuardWhy.Other -> "触发了操作保护"
+        GuardWhy.RepeatingAction -> "تكرار نفس الإجراء دون نتيجة"
+        GuardWhy.NoProgressUnresponsive -> "تعذر قراءة عناصر الشاشة أو عدم استجابة التطبيق لأوامر تيقن AI"
+        GuardWhy.NoProgress -> "لم تتغير الشاشة بعد عدة محاولات"
+        GuardWhy.ReadLoop -> "تكررت قراءة نفس الصفحة دون تغيير"
+        GuardWhy.TooManyFailures -> "فشل متكرر في تنفيذ الخطوات"
+        GuardWhy.SandboxLoop -> "فشل متكرر لنفس الأمر"
+        GuardWhy.Other -> "تم تفعيل حماية الإيقاف التلقائي"
     }
 }
 
