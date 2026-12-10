@@ -606,9 +606,9 @@ class SettingsScreenTest {
                 onUnpair = {},
                 onBack = {},
                 onSelectTransport = { selectedTransport = it; statusState = statusState.copy(shellTransport = it) },
-                onGrantapatch = { grants++ },
-                onOpenapatchGuide = { guides++ },
-                onRefreshapatch = { refreshes++ },
+                onGrantAPatch = { grants++ },
+                onOpenAPatchGuide = { guides++ },
+                onRefreshAPatch = { refreshes++ },
             )
         }
         compose.onNodeWithTag("phone-apatch-status").assertExists()
