@@ -342,5 +342,9 @@ private fun ProviderStore.adapter(cfg: ProviderConfig, apiKey: String?, endpoint
         ProviderConfig.Kind.Xai ->
             ResponsesModel(baseUrl, accountTokensFor(cfg.providerId), cfg.model, caps, http, headers = setup.headers,
                 reasoningEffort = setup.reasoningEffort, accountLogin = XAI_ACCOUNT)
+        ProviderConfig.Kind.LiteRtLm -> {
+            val ctx = appContext ?: throw sa.tiqandv.tiqan.core.model.ModelError.BadResponse("LiteRT-LM requires Android Context")
+            LiteRtLmModel(ctx, cfg.model, caps)
+        }
     }
 }

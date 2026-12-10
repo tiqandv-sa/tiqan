@@ -59,7 +59,9 @@ enum class ModelProtocol(val wire: String) {
     /** Gemini generateContent,由 [GeminiModel] 调用。 */
     GenerateContent("generate-content"),
     /** OpenAI Responses,由 [ResponsesModel] 调用。排在最后:同一个模型也写了前几种的,照旧用前几种。 */
-    Responses("responses");
+    Responses("responses"),
+    /** On-device LiteRT-LM (.litertlm) inference. */
+    LiteRtLm("litert-lm");
 
     companion object {
         fun of(wire: String?): ModelProtocol? = entries.firstOrNull { it.wire == wire }
@@ -98,7 +100,7 @@ data class ModelEndpoint(val protocol: ModelProtocol, val baseUrl: String, val r
         get() {
             val url = baseUrl.trim().trimEnd('/')
             return when (protocol) {
-                ModelProtocol.ChatCompletions, ModelProtocol.Responses -> url
+                ModelProtocol.ChatCompletions, ModelProtocol.Responses, ModelProtocol.LiteRtLm -> url
                 ModelProtocol.Messages -> url.removeSuffix("/v1")
                 ModelProtocol.GenerateContent -> url.removeSuffix("/v1beta")
             }

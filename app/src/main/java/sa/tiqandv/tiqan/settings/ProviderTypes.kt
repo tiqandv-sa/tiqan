@@ -33,7 +33,7 @@ data class ProviderConfig(
      * [Xai] 同样是账号登录(设备码),凭据是登录不是 API Key,调用 xAI 自己的 Responses 接口。
      */
     enum class Kind {
-        OpenAiCompat, Anthropic, Gemini, OpenAiResponses, ChatGpt, Xai;
+        OpenAiCompat, Anthropic, Gemini, OpenAiResponses, ChatGpt, Xai, LiteRtLm;
 
         /**
          * 这个接口类型发请求走哪种协议。用它筛掉接口写明了不支持的模型,见 [sa.tiqandv.tiqan.settings.ui.models.ModelSetupViewModel]
@@ -46,6 +46,7 @@ data class ProviderConfig(
                 Anthropic -> ModelProtocol.Messages
                 Gemini -> ModelProtocol.GenerateContent
                 OpenAiResponses, ChatGpt, Xai -> ModelProtocol.Responses
+                LiteRtLm -> ModelProtocol.LiteRtLm
             }
 
         companion object {
@@ -55,6 +56,7 @@ data class ProviderConfig(
                 ModelProtocol.Messages -> Anthropic
                 ModelProtocol.GenerateContent -> Gemini
                 ModelProtocol.Responses -> OpenAiResponses
+                ModelProtocol.LiteRtLm -> LiteRtLm
             }
 
             /** 添加自定义服务商时可选的接口类型(填地址和 API Key 的)。Responses 排最后,和 README 里的次序一致。 */
