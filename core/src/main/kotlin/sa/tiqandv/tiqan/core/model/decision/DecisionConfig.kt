@@ -24,7 +24,7 @@ data class DecisionConfig(
         const val TYPE_SAFE_MODEL = "jev-1.14.0"
         const val OPEN_ROUTER_MODEL = "typesafe/jev-1.14"
         const val LOCAL_ENDPOINT = "litert://local"
-        const val LOCAL_MODEL = "mobile_actions_q8_ekv1024.litertlm"
+        const val LOCAL_MODEL = "mobile-actions_q8_ekv1024.litertlm"
 
         /** Accept a complete endpoint, with cleartext HTTP limited to local services. */
         fun isValidEndpoint(endpoint: String): Boolean = endpoint.trim() == LOCAL_ENDPOINT || endpointUrl(endpoint) != null
