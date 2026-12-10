@@ -160,7 +160,8 @@
     },
     {
       "id": "whisper-medium-int8",
-      "name": "Whisper medium (int8)",
+      "version": 1,
+      "displayName": "Whisper medium (int8)",
       "capability": "stt",
       "backend": "sherpa-onnx",
       "family": "whisper",
@@ -202,7 +203,8 @@
     },
     {
       "id": "vits-piper-ar_JO-kareem-medium",
-      "name": "Piper Arabic (Kareem)",
+      "version": 1,
+      "displayName": "Piper Arabic (Kareem)",
       "capability": "tts",
       "backend": "sherpa-onnx",
       "family": "vits_piper",
