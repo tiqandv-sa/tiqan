@@ -55,6 +55,9 @@ class OnDeviceTtsAdapter(
                 val generated = synchronized(tts) {
                     tts.generate(request.text, 0, speed)
                 }
+                if (generated.samples.isEmpty()) {
+                    throw VoiceModelError.Unsupported(VoiceCapability.TTS, "Offline TTS returned empty audio for ${entry.id}")
+                }
                 val wav = encodeWav(generated.samples, generated.sampleRate)
                 TtsResponse(wav, "audio/wav")
             }
