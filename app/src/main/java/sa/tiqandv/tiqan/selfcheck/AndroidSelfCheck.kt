@@ -858,8 +858,8 @@ class AndroidSelfCheck(context: Context, private val status: () -> SystemStatus)
         const val LIST = "selfcheck_list"
         const val TITLE = "selfcheck_title"
         val EXPECTED = listOf(TITLE, COUNT, BUTTON, INPUT, TICK, LIST)
-        const val ASCII = "Mika 123"
-        const val CHINESE = "你好米卡"
+        const val ASCII = "Tiqan 123"
+        const val CHINESE = "مرحباً تيقن"
         const val SENTINEL = 987_654_321
         /** 读屏一项等自检页出现最多这么久。 */
         const val PAGE_WAIT_MS = 5_000L
