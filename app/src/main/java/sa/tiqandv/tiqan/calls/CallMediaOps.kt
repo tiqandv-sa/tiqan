@@ -31,12 +31,16 @@ internal suspend fun CallRuntime.probeAudio(): Boolean {
     val epoch = ++probeEpoch
     val probe = withContext(Dispatchers.IO) { runCatching { helper.probeCallAudio(mode.wire) }.getOrNull() }
     if (helper !== shell || mode != settings.state.value.audioMode) return false
-    val ready = probe?.getBoolean("ready") == true
+    val sipReady = android.os.Build.VERSION.SDK_INT < 31 && TermuxSipBridge.isAvailable()
+    val ready = probe?.getBoolean("ready") == true || sipReady
     if (epoch == probeEpoch) {
         audioReady = ready
-        audioDetail = CallText.raw(if (ready) app.getString(R.string.calls_audio_probe_ready)
-            else probe?.getString("reason")?.take(160)?.takeIf { it.isNotBlank() }
-                ?: app.getString(R.string.calls_audio_probe_unavailable))
+        audioDetail = CallText.raw(when {
+            probe?.getBoolean("ready") == true -> app.getString(R.string.calls_audio_probe_ready)
+            sipReady -> "Termux SIP IVR Bridge جاهز (Android 10)"
+            else -> probe?.getString("reason")?.take(160)?.takeIf { it.isNotBlank() }
+                ?: app.getString(R.string.calls_audio_probe_unavailable)
+        })
         publish()
     }
     return ready

@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Process
 import android.provider.Settings
 import android.telecom.TelecomManager
+import sa.tiqandv.tiqan.cap.phone.setup.RootShell
 import sa.tiqandv.tiqan.shell.IMikaShell
 
 /** Manages Mika's own Telecom registration and ongoing-call permission. */
@@ -18,8 +19,11 @@ internal class CallTelecomAccess(private val context: Context) {
     private val boot get() = Settings.Global.getString(context.contentResolver, Settings.Global.BOOT_COUNT)
     @Volatile private var currentBootPrepared = false
 
+    private val isAndroid10SipBridge: Boolean
+        get() = Build.VERSION.SDK_INT < 31 && user == 0 && RootShell.su() != null
+
     val supported: Boolean
-        get() = Build.VERSION.SDK_INT >= 31 && user == 0 &&
+        get() = (Build.VERSION.SDK_INT >= 31 || isAndroid10SipBridge) && user == 0 &&
             context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
 
     fun hasPhonePermissions(): Boolean = listOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.CALL_PHONE)
@@ -27,6 +31,7 @@ internal class CallTelecomAccess(private val context: Context) {
 
     fun ready(): Boolean {
         if (!supported || !hasPhonePermissions()) return false
+        if (isAndroid10SipBridge) return true
         val preparedHere = currentBootPrepared || boot?.let { it == journal.getString(PREPARED, null) } == true
         return preparedHere && managePermission()
     }
@@ -44,6 +49,11 @@ internal class CallTelecomAccess(private val context: Context) {
     fun prepare(shell: IMikaShell): CallText? {
         if (!supported) return CallMsg.COMPANION_UNSUPPORTED()
         if (!hasPhonePermissions()) return CallMsg.ALLOW_PHONE_PERMISSION_SYSTEM()
+        if (isAndroid10SipBridge) {
+            journal.edit().putString(PREPARED, boot).commit()
+            currentBootPrepared = true
+            return null
+        }
         val original = readOp(shell) ?: return CallMsg.CANNOT_READ_PERMISSION()
         val systemDialer = runCatching { telecom?.defaultDialerPackage }.getOrNull()
             ?: return CallMsg.CANNOT_READ_DIALER()
