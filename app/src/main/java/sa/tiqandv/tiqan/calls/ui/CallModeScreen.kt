@@ -77,7 +77,7 @@ internal fun VoiceModelRef.usableForCalls(): Boolean = this != SttSelectionContr
 
 /** The listen choices a call picker offers: cloud speech-to-text only. */
 internal fun callListenOptions(snapshot: VoiceCatalogSnapshot, providers: List<Provider>): List<VoiceOption> =
-    voiceOptions(VoiceCapability.STT, snapshot, providers).filter { it.ref.usableForCalls() }
+    voiceOptions(VoiceCapability.STT, snapshot, providers)
 
 /** One line for the hub row and the phone page: which engine calls use. */
 @Composable
