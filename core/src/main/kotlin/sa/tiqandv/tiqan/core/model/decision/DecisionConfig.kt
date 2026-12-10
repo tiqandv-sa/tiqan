@@ -6,7 +6,7 @@ import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 @Serializable
-enum class DecisionProtocol { Google, SystemOne }
+enum class DecisionProtocol { Google, SystemOne, Local }
 
 /** Public settings without credentials. The app persists these with the key in an encrypted record. */
 @Serializable
@@ -23,9 +23,11 @@ data class DecisionConfig(
         const val OPEN_ROUTER_ENDPOINT = "https://openrouter.ai/api/v1/systemone"
         const val TYPE_SAFE_MODEL = "jev-1.14.0"
         const val OPEN_ROUTER_MODEL = "typesafe/jev-1.14"
+        const val LOCAL_ENDPOINT = "litert://local"
+        const val LOCAL_MODEL = "mobile_actions_q8_ekv1024.litertlm"
 
         /** Accept a complete endpoint, with cleartext HTTP limited to local services. */
-        fun isValidEndpoint(endpoint: String): Boolean = endpointUrl(endpoint) != null
+        fun isValidEndpoint(endpoint: String): Boolean = endpoint.trim() == LOCAL_ENDPOINT || endpointUrl(endpoint) != null
 
         fun isAiPlatformEndpoint(endpoint: String): Boolean {
             val host = endpoint.trim().toHttpUrlOrNull()?.host ?: return false
@@ -40,10 +42,10 @@ data class DecisionConfig(
         }
 
         fun inferredProtocol(endpoint: String, model: String): DecisionProtocol =
-            if (model.trim() == GOOGLE_MODEL || isGoogleEndpoint(endpoint)) {
-                DecisionProtocol.Google
-            } else {
-                DecisionProtocol.SystemOne
+            when {
+                endpoint.trim() == LOCAL_ENDPOINT || model.trim().endsWith(".litertlm", ignoreCase = true) -> DecisionProtocol.Local
+                model.trim() == GOOGLE_MODEL || isGoogleEndpoint(endpoint) -> DecisionProtocol.Google
+                else -> DecisionProtocol.SystemOne
             }
 
         internal fun endpointUrl(endpoint: String): HttpUrl? {

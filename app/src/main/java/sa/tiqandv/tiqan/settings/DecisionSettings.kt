@@ -32,6 +32,7 @@ class DecisionSettings(
     /** 借用 Gemini 服务商密钥池时:现取一把、被拒记账换下一把;没接池的(自己填的 Key)为 null。 */
     private val geminiKeyRotation: () -> ProviderKeyRotation? = { null },
     private val geminiKeyProvider: () -> String? = { null },
+    private val appContext: Context? = null,
 ) {
     private val file = File(dir, "decision-model.bin")
     private val mutable = MutableStateFlow(runCatching { read()?.first }.getOrNull() ?: DecisionConfig())
@@ -91,10 +92,10 @@ class DecisionSettings(
 
     private fun adapter(config: DecisionConfig, apiKey: String): DecisionModel {
         val resolvedKey = effectiveApiKey(config, apiKey)
-        val protocol = if (config.protocol == DecisionProtocol.Google) {
-            DecisionProtocol.Google
-        } else {
-            DecisionConfig.inferredProtocol(config.endpoint, config.model)
+        val protocol = when (config.protocol) {
+            DecisionProtocol.Google -> DecisionProtocol.Google
+            DecisionProtocol.Local -> DecisionProtocol.Local
+            else -> DecisionConfig.inferredProtocol(config.endpoint, config.model)
         }
         val normalized = config.copy(enabled = true, protocol = protocol)
         require(valid(normalized, resolvedKey)) { "Invalid decision model configuration" }
@@ -120,6 +121,10 @@ class DecisionSettings(
                 val source = UsageSource("jev-decision", "Jev", model, UsagePurpose.Other)
                 SystemOneDecisionModel(endpoint, key, model,
                     onUsage = { tokens, attempts -> usage.record(source, tokens, attempts) })
+            }
+            DecisionProtocol.Local -> {
+                val ctx = appContext ?: error("Context required for LocalDecisionModel")
+                LocalDecisionModel(ctx, model)
             }
         }
     }
@@ -166,6 +171,7 @@ class DecisionSettings(
                 (app as? MikaApp)?.usage ?: UsageSink { _, _ -> },
                 geminiKeyRotation = { ProviderStore.get(app).geminiDeveloperKeyRotation() },
                 geminiKeyProvider = { ProviderStore.get(app).geminiDeveloperApiKey() },
+                appContext = app,
             ).also { instance = it }
         }
 
@@ -175,6 +181,6 @@ class DecisionSettings(
                 config.model.isNotBlank() &&
                 config.model.none(Char::isISOControl) &&
                 apiKey.trim().all { it.code in 33..126 } &&
-                (!config.enabled || apiKey.isNotBlank())
+                (!config.enabled || config.protocol == DecisionProtocol.Local || apiKey.isNotBlank())
     }
 }
