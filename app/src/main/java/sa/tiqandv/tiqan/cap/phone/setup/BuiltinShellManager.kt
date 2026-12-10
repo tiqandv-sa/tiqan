@@ -77,7 +77,7 @@ class BuiltinShellManager(context: Context, private val hub: HelperHub, private 
     val root = RootControl(app, scope) { engine.rootChanged() }
 
     /** apatch 官方 API 通道:检查安装/运行/授权并绑定 UserService。 */
-    val apatch = apatchController(app, scope) { engine.apatchChanged() }
+    val apatch = apatchController(app, hub, scope) { engine.apatchChanged() }
 
     private val _transport = MutableStateFlow(
         ShellTransport.parse(app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_TRANSPORT, null)),

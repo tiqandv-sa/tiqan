@@ -179,13 +179,16 @@ object HelperProcess {
                 val result = if (Build.VERSION.SDK_INT >= 31) {
                     HandoffApi31.doHandoff(provider, authority, extras)
                 } else {
-                    val call = provider.javaClass.methods.first {
-                        it.name == "call" && (it.parameterTypes.size == 5 || it.parameterTypes.size == 4) && it.parameterTypes[0] == String::class.java
+                    val call5 = provider.javaClass.methods.firstOrNull {
+                        it.name == "call" && it.parameterTypes.size == 5 && it.parameterTypes[0] == String::class.java
                     }
-                    if (call.parameterTypes.size == 5) {
-                        call.invoke(provider, ShellContext.SHELL_PACKAGE, authority, HelperHandoff.METHOD_ATTACH, null, extras) as android.os.Bundle?
+                    if (call5 != null) {
+                        call5.invoke(provider, ShellContext.SHELL_PACKAGE, authority, HelperHandoff.METHOD_ATTACH, null, extras) as android.os.Bundle?
                     } else {
-                        call.invoke(provider, ShellContext.SHELL_PACKAGE, authority, HelperHandoff.METHOD_ATTACH, extras) as android.os.Bundle?
+                        val call4 = provider.javaClass.methods.first {
+                            it.name == "call" && it.parameterTypes.size == 4 && it.parameterTypes[0] == String::class.java
+                        }
+                        call4.invoke(provider, ShellContext.SHELL_PACKAGE, HelperHandoff.METHOD_ATTACH, null, extras) as android.os.Bundle?
                     }
                 }
                 if (result?.getBoolean(HelperHandoff.KEY_ACCEPTED) != true) {
