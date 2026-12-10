@@ -2,6 +2,8 @@ package sa.tiqandv.tiqan.voice.ondevice
 
 import sa.tiqandv.tiqan.voice.model.SttBinding
 import sa.tiqandv.tiqan.voice.model.SttProtocol
+import sa.tiqandv.tiqan.voice.model.TtsBinding
+import sa.tiqandv.tiqan.voice.model.TtsProtocol
 import sa.tiqandv.tiqan.voice.model.VoiceAccount
 import sa.tiqandv.tiqan.voice.model.VoiceCapability
 import sa.tiqandv.tiqan.voice.model.VoiceModel
@@ -18,15 +20,26 @@ object OnDeviceCatalog {
     const val SERVICE_ID = "on-device"
     val SERVICE = VoiceService(SERVICE_ID, "On-device", VoiceAccount.None)
 
-    fun model(entry: VoicePackEntry): VoiceModel = VoiceModel(
-        serviceId = SERVICE_ID,
-        id = entry.id,
-        displayName = entry.displayName,
-        stt = SttBinding(SttProtocol.OnDevice, endpoint = entry.id),
-        origin = VoiceModelOrigin.Builtin,
-    )
+    fun model(entry: VoicePackEntry): VoiceModel = if (entry.capability == "tts") {
+        VoiceModel(
+            serviceId = SERVICE_ID,
+            id = entry.id,
+            displayName = entry.displayName,
+            tts = TtsBinding(TtsProtocol.OnDevice, endpoint = entry.id),
+            origin = VoiceModelOrigin.Builtin,
+        )
+    } else {
+        VoiceModel(
+            serviceId = SERVICE_ID,
+            id = entry.id,
+            displayName = entry.displayName,
+            stt = SttBinding(SttProtocol.OnDevice, endpoint = entry.id),
+            origin = VoiceModelOrigin.Builtin,
+        )
+    }
 
-    fun ref(packId: String): VoiceModelRef = VoiceModelRef(SERVICE_ID, packId, VoiceCapability.STT)
+    fun ref(packId: String, capability: VoiceCapability = VoiceCapability.STT): VoiceModelRef =
+        VoiceModelRef(SERVICE_ID, packId, capability)
 
     fun isOnDevice(ref: VoiceModelRef): Boolean = ref.serviceId == SERVICE_ID
 }

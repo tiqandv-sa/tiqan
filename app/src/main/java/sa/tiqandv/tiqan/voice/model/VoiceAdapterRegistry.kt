@@ -18,11 +18,7 @@ import sa.tiqandv.tiqan.voice.model.adapters.VolcDuplexRealtimeAdapter
 
 class VoiceAdapterRegistry(
     sttAdapters: List<SttAdapter> = defaultSttAdapters(),
-    ttsAdapters: List<TtsAdapter> = listOf(
-        OpenAiSpeechTtsAdapter(),
-        GeminiTtsAdapter(),
-        AndroidSystemTtsAdapter(),
-    ) + VendorTtsAdapter.PROTOCOLS.map(::VendorTtsAdapter),
+    ttsAdapters: List<TtsAdapter> = defaultTtsAdapters(),
     realtimeAdapters: List<RealtimeAdapter> = listOf(
         VolcDuplexRealtimeAdapter(),
         OpenAiRealtimeAdapter(),
@@ -56,6 +52,12 @@ class VoiceAdapterRegistry(
             FunAsrSttAdapter(),
             BailianSttAdapter(),
         ) + VendorSttAdapter.PROTOCOLS.map(::VendorSttAdapter)
+
+        fun defaultTtsAdapters(): List<TtsAdapter> = listOf(
+            OpenAiSpeechTtsAdapter(),
+            GeminiTtsAdapter(),
+            AndroidSystemTtsAdapter(),
+        ) + VendorTtsAdapter.PROTOCOLS.map(::VendorTtsAdapter)
     }
 
     fun realtime(model: ResolvedVoiceModel): RealtimeAdapter {

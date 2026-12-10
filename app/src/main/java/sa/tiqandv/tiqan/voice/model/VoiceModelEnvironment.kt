@@ -3,6 +3,7 @@ package sa.tiqandv.tiqan.voice.model
 import android.content.Context
 import sa.tiqandv.tiqan.settings.ProviderStore
 import sa.tiqandv.tiqan.voice.model.adapters.OnDeviceSttAdapter
+import sa.tiqandv.tiqan.voice.model.adapters.OnDeviceTtsAdapter
 import sa.tiqandv.tiqan.voice.ondevice.OnDeviceBackends
 import sa.tiqandv.tiqan.voice.ondevice.OnDeviceEngines
 import sa.tiqandv.tiqan.voice.ondevice.VoicePackCatalog
@@ -188,6 +189,8 @@ class VoiceModelEnvironment(
                 registry = VoiceAdapterRegistry(
                     sttAdapters = VoiceAdapterRegistry.defaultSttAdapters() +
                         OnDeviceSttAdapter(packCatalogSource, packs, OnDeviceEngines.shared, backends),
+                    ttsAdapters = VoiceAdapterRegistry.defaultTtsAdapters() +
+                        OnDeviceTtsAdapter(packCatalogSource, packs),
                 ),
                 credentials = credentials,
                 credentialStore = credentials,

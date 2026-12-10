@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
 class SherpaOnnxBackend : OnDeviceSttBackend {
     override val id = ID
 
-    override fun supports(family: String) = family in FAMILIES
+    override fun supports(family: String) = family in FAMILIES || family == VITS_PIPER
 
     override fun abiSupported() = ABI in Build.SUPPORTED_ABIS
 
@@ -87,6 +87,7 @@ class SherpaOnnxBackend : OnDeviceSttBackend {
         private const val SENSE_VOICE = "sense_voice"
         private const val WHISPER = "whisper"
         private const val DOLPHIN = "dolphin"
+        const val VITS_PIPER = "vits_piper"
         private val FAMILIES = setOf(SENSE_VOICE, WHISPER, DOLPHIN)
 
         /** 按 family 把包里的文件(按 role)填进模型配置;语言先留空(自动),每次识别再指定。 */
