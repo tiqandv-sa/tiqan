@@ -128,10 +128,10 @@ data class AddForm(
     val isSelfHosted: Boolean get() = presetFor(preset).selfHosted
 
     /** 地址要用户填或改:自定义,自己跑的服务,或地址含参数的预设。Cloudflare 单独展示 Account ID 输入项。 */
-    val urlEditable: Boolean get() = (isCustom || isSelfHosted || presetFor(preset).urlEditable) && !isCloudflare
+    val urlEditable: Boolean get() = (isCustom || isSelfHosted || presetFor(preset).urlEditable) && !isCloudflare && kind != ProviderConfig.Kind.LiteRtLm
 
     val urlProblem: String?
-        get() = baseUrlProblem(baseUrl)
+        get() = if (kind == ProviderConfig.Kind.LiteRtLm) null else baseUrlProblem(baseUrl)
 
     /** 明文 http 又不在本机、局域网的地址:提醒一句,不拦着(见 [LocalHosts])。 */
     val unencryptedWarning: String?

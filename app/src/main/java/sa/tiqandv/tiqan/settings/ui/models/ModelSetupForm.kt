@@ -255,6 +255,10 @@ internal fun AddProviderForm(ui: ModelSetupUi, actions: ModelSetupActions, stand
             )
         }
     }
+    if (f.kind == ProviderConfig.Kind.LiteRtLm) {
+        Spacer(Modifier.height(10.dp))
+        LiteRtLmCatalogSection(selectedModel = f.model, onSelectModel = actions.setModel)
+    }
     // 列表里没有要的模型、或这家不提供列表时,随时可以自己填(没列出模型时那一栏已经在了)
     if (!f.noList) {
         Text(

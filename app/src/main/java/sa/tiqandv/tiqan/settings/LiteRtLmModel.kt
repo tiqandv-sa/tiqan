@@ -39,10 +39,78 @@ object LiteRtLmStore {
     const val DEFAULT_MODEL = "gemma-4-E4B-it.litertlm"
     const val E2B_MODEL = "gemma-4-E2B-it.litertlm"
 
-    private val knownUrls = mapOf(
-        DEFAULT_MODEL to "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm",
-        E2B_MODEL to "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
+    data class CatalogEntry(
+        val id: String,
+        val title: String,
+        val subtitle: String,
+        val sizeMb: Int,
+        val url: String,
+        val capabilities: Capabilities,
     )
+
+    val catalog: List<CatalogEntry> = listOf(
+        CatalogEntry(
+            id = DEFAULT_MODEL,
+            title = "Gemma 4 E4B",
+            subtitle = "شامل: رؤية الصور + تفكير + استدعاء أدوات",
+            sizeMb = 3490,
+            url = "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm",
+            capabilities = Capabilities(toolCalls = true, vision = true, contextTokens = 32_768, reasoning = true),
+        ),
+        CatalogEntry(
+            id = E2B_MODEL,
+            title = "Gemma 4 E2B",
+            subtitle = "أخف للرام: رؤية الصور + تفكير + استدعاء أدوات",
+            sizeMb = 2468,
+            url = "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
+            capabilities = Capabilities(toolCalls = true, vision = true, contextTokens = 32_768, reasoning = true),
+        ),
+        CatalogEntry(
+            id = "mobile_actions_q8_ekv1024.litertlm",
+            title = "FunctionGemma 270M",
+            subtitle = "نموذج قرار واستدعاء أدوات فائق السرعة",
+            sizeMb = 276,
+            url = "https://huggingface.co/litert-community/functiongemma-270m-ft-mobile-actions/resolve/main/mobile_actions_q8_ekv1024.litertlm",
+            capabilities = Capabilities(toolCalls = true, vision = false, contextTokens = 8_192, reasoning = false),
+        ),
+        CatalogEntry(
+            id = "Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm",
+            title = "Gemma 3 1B",
+            subtitle = "نموذج محادثة خفيف وسريع",
+            sizeMb = 557,
+            url = "https://huggingface.co/litert-community/Gemma3-1B-IT/resolve/main/Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm",
+            capabilities = Capabilities(toolCalls = false, vision = false, contextTokens = 4_096, reasoning = false),
+        ),
+        CatalogEntry(
+            id = "gemma3-270m-it-q8.litertlm",
+            title = "Gemma 3 270M",
+            subtitle = "أصغر نموذج للمهام السريعة جداً",
+            sizeMb = 290,
+            url = "https://huggingface.co/litert-community/gemma-3-270m-it/resolve/main/gemma3-270m-it-q8.litertlm",
+            capabilities = Capabilities(toolCalls = false, vision = false, contextTokens = 4_096, reasoning = false),
+        ),
+        CatalogEntry(
+            id = "Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm",
+            title = "Qwen 2.5 1.5B",
+            subtitle = "متنوع وسريع مع دعم جيد للعربية",
+            sizeMb = 1524,
+            url = "https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/main/Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm",
+            capabilities = Capabilities(toolCalls = true, vision = false, contextTokens = 4_096, reasoning = false),
+        ),
+        CatalogEntry(
+            id = "DeepSeek-R1-Distill-Qwen-1.5B_multi-prefill-seq_q8_ekv4096.litertlm",
+            title = "DeepSeek R1 1.5B",
+            subtitle = "متخصص في التفكير والمنطق",
+            sizeMb = 1749,
+            url = "https://huggingface.co/litert-community/DeepSeek-R1-Distill-Qwen-1.5B/resolve/main/DeepSeek-R1-Distill-Qwen-1.5B_multi-prefill-seq_q8_ekv4096.litertlm",
+            capabilities = Capabilities(toolCalls = false, vision = false, contextTokens = 4_096, reasoning = true),
+        ),
+    )
+
+    private val knownById = catalog.associateBy { it.id }
+
+    fun downloadDir(context: Context): File =
+        (context.getExternalFilesDir(null) ?: context.filesDir).resolve("litert-models").apply { mkdirs() }
 
     fun searchDirs(context: Context?): List<File> = buildList {
         context?.getExternalFilesDir(null)?.let { add(File(it, "litert-models")) }
@@ -71,18 +139,97 @@ object LiteRtLmStore {
         return null
     }
 
-    fun listModels(context: Context?): List<ListedModel> {
-        val found = linkedSetOf<String>()
+    fun deleteModel(context: Context, modelName: String): Boolean {
+        var deleted = false
         for (dir in searchDirs(context)) {
-            dir.listFiles()?.forEach { file ->
-                if (file.isFile && file.name.endsWith(".litertlm", ignoreCase = true) && file.length() > 0L) {
-                    found += file.name
+            val f = File(dir, modelName)
+            if (f.exists() && f.delete()) deleted = true
+            val part = File(dir, "$modelName.part")
+            if (part.exists()) part.delete()
+        }
+        return deleted
+    }
+
+    suspend fun downloadModel(
+        context: Context,
+        entry: CatalogEntry,
+        onProgress: (downloadedBytes: Long, totalBytes: Long) -> Unit,
+    ): File = withContext(Dispatchers.IO) {
+        val dir = downloadDir(context)
+        val target = File(dir, entry.id)
+        if (target.isFile && target.length() > 0L) return@withContext target
+        val part = File(dir, "${entry.id}.part")
+        val existingBytes = if (part.isFile) part.length() else 0L
+
+        val client = sa.tiqandv.tiqan.core.net.NetProxy.shared.client(
+            okhttp3.OkHttpClient.Builder()
+                .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+                .readTimeout(120, java.util.concurrent.TimeUnit.SECONDS)
+                .followRedirects(true),
+        )
+        val reqBuilder = okhttp3.Request.Builder().url(entry.url)
+        if (existingBytes > 0L) {
+            reqBuilder.header("Range", "bytes=$existingBytes-")
+        }
+        client.newCall(reqBuilder.build()).execute().use { resp ->
+            if (!resp.isSuccessful && resp.code != 206) {
+                throw IllegalStateException("HTTP ${resp.code}")
+            }
+            val append = resp.code == 206 && existingBytes > 0L
+            val body = resp.body ?: throw IllegalStateException("Empty body")
+            val contentLen = body.contentLength()
+            val totalBytes = when {
+                append && contentLen > 0L -> existingBytes + contentLen
+                contentLen > 0L -> contentLen
+                else -> entry.sizeMb.toLong() * 1024L * 1024L
+            }
+            var downloaded = if (append) existingBytes else 0L
+            onProgress(downloaded, totalBytes)
+            java.io.FileOutputStream(part, append).use { out ->
+                body.byteStream().use { input ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]?.let {
+                            if (!it.isActive) throw kotlinx.coroutines.CancellationException()
+                        }
+                        val read = input.read(buf)
+                        if (read < 0) break
+                        out.write(buf, 0, read)
+                        downloaded += read
+                        onProgress(downloaded, totalBytes)
+                    }
                 }
             }
         }
-        found += DEFAULT_MODEL
-        found += E2B_MODEL
-        return found.map { id ->
+        if (!part.renameTo(target)) {
+            part.copyTo(target, overwrite = true)
+            part.delete()
+        }
+        target
+    }
+
+    fun listModels(context: Context?): List<ListedModel> {
+        val customFound = linkedSetOf<String>()
+        for (dir in searchDirs(context)) {
+            dir.listFiles()?.forEach { file ->
+                if (file.isFile && file.name.endsWith(".litertlm", ignoreCase = true) && file.length() > 0L) {
+                    if (file.name !in knownById) customFound += file.name
+                }
+            }
+        }
+        val builtIn = catalog.map { e ->
+            ListedModel(
+                id = e.id,
+                displayName = "${e.title} (${e.sizeMb} MB)",
+                toolCalls = e.capabilities.toolCalls,
+                vision = e.capabilities.vision,
+                contextTokens = e.capabilities.contextTokens,
+                reasoning = e.capabilities.reasoning,
+                chat = true,
+                protocols = listOf(ModelProtocol.LiteRtLm),
+            )
+        }
+        val custom = customFound.map { id ->
             ListedModel(
                 id = id,
                 displayName = id,
@@ -94,9 +241,10 @@ object LiteRtLmStore {
                 protocols = listOf(ModelProtocol.LiteRtLm),
             )
         }
+        return builtIn + custom
     }
 
-    fun downloadUrl(modelName: String): String? = knownUrls[modelName.trim()]
+    fun downloadUrl(modelName: String): String? = knownById[modelName.trim()]?.url
 }
 
 /**

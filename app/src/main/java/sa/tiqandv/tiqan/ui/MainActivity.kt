@@ -914,7 +914,13 @@ private fun MikaRoot(
         Route.CallThink -> sa.tiqandv.tiqan.ui.components.PlainListTheme { sa.tiqandv.tiqan.calls.ui.CallThinkScreen(store, onBack = back, onOpenModels = { nav.push(Route.Models) }) }
         Route.RealtimeVoice -> sa.tiqandv.tiqan.ui.components.PlainListTheme { RealtimeVoiceScreen(store, onBack = back, onOpenCalls = { nav.push(Route.Calls) }, onOpenServices = { nav.push(Route.VoiceServices) }) }
         Route.VoiceServices -> sa.tiqandv.tiqan.ui.components.PlainListTheme { VoiceServicesScreen(store, onBack = back, onOpenCustom = { nav.push(Route.VoiceCatalog) }) }
-        Route.VoiceCatalog -> sa.tiqandv.tiqan.ui.components.PlainListTheme { VoiceCatalogScreen(sa.tiqandv.tiqan.voice.model.VoiceModelEnvironment.get(context), onBack = back) }
+        Route.VoiceCatalog -> sa.tiqandv.tiqan.ui.components.PlainListTheme {
+            VoiceCatalogScreen(
+                sa.tiqandv.tiqan.voice.model.VoiceModelEnvironment.get(context),
+                onBack = back,
+                onOpenVoicePacks = { nav.push(Route.VoicePacks) },
+            )
+        }
         Route.ImageModel -> sa.tiqandv.tiqan.ui.components.PlainListTheme { ImageModelScreen(store, onBack = back) }
         Route.VideoModel -> sa.tiqandv.tiqan.ui.components.PlainListTheme { VideoModelScreen(store, onBack = back) }
         Route.Persona -> sa.tiqandv.tiqan.ui.components.PlainListTheme { if (personasOn) PersonaScreen(app.personas, onBack = back) else LaunchedEffect(Unit) { nav.back() } }
