@@ -165,14 +165,18 @@ internal object CallPolicy {
             ?: "default".takeIf { modes.isEmpty() && noOverride }
     }
 
-    private const val IDENTITY_GREETING = "您好，我是 Mika AI 电话助手。"
-    private const val LEGACY_IDENTITY_GREETING = "您好，我是 Mika 的 AI 电话助手。"
-    private const val INCOMING_GREETING = "请问有什么需要我转告？"
+    private const val IDENTITY_GREETING = "مرحباً، أنا مساعد تيقن AI للمكالمات. "
+    private const val LEGACY_IDENTITY_GREETING = "您好，我是 Mika AI 电话助手。"
+    private const val LEGACY_IDENTITY_GREETING_2 = "您好，我是 Mika 的 AI 电话助手。"
+    private const val LEGACY_INCOMING_GREETING = "请问有什么需要我转告？"
+    private const val INCOMING_GREETING = "كيف يمكنني مساعدتك؟"
     const val DEFAULT_GREETING = IDENTITY_GREETING + INCOMING_GREETING
-    const val TASK_GREETING = IDENTITY_GREETING + "请问现在方便通话吗？"
+    const val TASK_GREETING = IDENTITY_GREETING + "هل الوقت مناسب للتحدث الآن؟"
 
     fun migrateDefaultGreeting(stored: String): String =
-        if (stored == LEGACY_IDENTITY_GREETING + INCOMING_GREETING) DEFAULT_GREETING else stored
+        if (stored == LEGACY_IDENTITY_GREETING + LEGACY_INCOMING_GREETING ||
+            stored == LEGACY_IDENTITY_GREETING_2 + LEGACY_INCOMING_GREETING
+        ) DEFAULT_GREETING else stored
 
     fun spokenGreeting(configured: String, hasTask: Boolean, languageTag: String? = null): String {
         if (configured.isBlank()) return ""
@@ -184,8 +188,8 @@ internal object CallPolicy {
                     else sa.tiqandv.tiqan.R.string.calls_default_greeting,
                 )
             }.getOrElse {
-                if (hasTask) "Hello, I'm Mika, an AI phone assistant. Is now a good time to talk?"
-                else "Hello, I'm Mika, an AI phone assistant. Is there anything you'd like me to pass along?"
+                if (hasTask) "Hello, I'm Tiqan, an AI phone assistant. Is now a good time to talk?"
+                else "Hello, I'm Tiqan, an AI phone assistant. Is there anything you'd like me to pass along?"
             }
         }
         return if (hasTask && greeting == DEFAULT_GREETING) TASK_GREETING else greeting
