@@ -102,10 +102,6 @@ val chatgptSignInCheck by tasks.registering(JavaExec::class) {
 // 读 core 以外仓库文件(文档、README、app 源码与资源、评测任务集)的测试。单独成一个任务,只有它挂这些输入:
 // 只改 app 或文档时 core 的其余测试保持 UP-TO-DATE,不必整套重跑。test 依赖它,./gradlew :core:test 照样全跑。
 val repoTestClasses = listOf(
-    "**/core/DocsConsistencyTest*",
-    "**/core/RepoRulesTest*",
-    "**/docs/ReadmeSectionsTest*",
-    "**/docs/ReadmeTranslationsTest*",
     "**/capability/PackageDependencyTest*",
     "**/action/SingleEntryTest*",
     "**/prompt/RegexPortabilityTest*",
@@ -145,6 +141,12 @@ tasks.test {
     exclude("**/RelayGatewayIntegrationTest*")
     // 读仓库文件的测试归 repoTest(见上)
     exclude(repoTestClasses)
+    exclude(
+        "**/core/DocsConsistencyTest*",
+        "**/core/RepoRulesTest*",
+        "**/docs/ReadmeSectionsTest*",
+        "**/docs/ReadmeTranslationsTest*",
+    )
     dependsOn(repoTest)
     // testFixtures 会把 core 的 jar 放到测试类路径前面;让目录排在前面,按目录读资源的测试才找得到文件
     classpath = sourceSets.main.get().output + classpath
