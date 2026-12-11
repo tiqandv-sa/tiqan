@@ -73,6 +73,9 @@ import sa.tiqandv.tiqan.voice.model.adapters.SttHooks
 import sa.tiqandv.tiqan.ui.components.ButtonKind
 import sa.tiqandv.tiqan.ui.components.ButtonSize
 import sa.tiqandv.tiqan.ui.components.FooterNote
+import sa.tiqandv.tiqan.ui.components.ListRow
+import sa.tiqandv.tiqan.ui.components.RowChevron
+import sa.tiqandv.tiqan.ui.theme.MikaIcons
 import sa.tiqandv.tiqan.ui.components.GroupCard
 import sa.tiqandv.tiqan.ui.components.GroupLabel
 import sa.tiqandv.tiqan.ui.components.MikaButton
@@ -110,14 +113,22 @@ internal fun voiceModelDisplayName(model: VoiceModel): String =
     systemModelDisplayNameRes(model)?.let { stringResource(it) } ?: model.displayName
 
 @Composable
-fun VoiceCatalogScreen(voiceModels: VoiceModelEnvironment, onBack: () -> Unit) {
+fun VoiceCatalogScreen(
+    voiceModels: VoiceModelEnvironment,
+    onBack: () -> Unit,
+    onOpenVoicePacks: (() -> Unit)? = null,
+) {
     val viewModel = rememberVoiceCatalogViewModel(voiceModels)
-    VoiceCatalogContent(viewModel, onBack)
+    VoiceCatalogContent(viewModel, onBack, onOpenVoicePacks)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun VoiceCatalogContent(viewModel: VoiceCatalogViewModel, onBack: () -> Unit) {
+internal fun VoiceCatalogContent(
+    viewModel: VoiceCatalogViewModel,
+    onBack: () -> Unit,
+    onOpenVoicePacks: (() -> Unit)? = null,
+) {
     val snapshot by viewModel.snapshot.collectAsState()
     val probes by viewModel.probes.collectAsState()
     val transcripts by viewModel.transcripts.collectAsState()
@@ -157,6 +168,20 @@ internal fun VoiceCatalogContent(viewModel: VoiceCatalogViewModel, onBack: () ->
             },
             modifier = Modifier.fillMaxWidth().testTag("voice-catalog-add"),
         )
+
+        if (onOpenVoicePacks != null) {
+            Spacer(Modifier.height(10.dp))
+            GroupCard {
+                ListRow(
+                    MikaIcons.Download,
+                    stringResource(R.string.voice_packs_title),
+                    stringResource(R.string.voice_packs_entry_sub),
+                    first = true,
+                    onClick = onOpenVoicePacks,
+                    modifier = Modifier.testTag("voice-catalog-packs"),
+                ) { RowChevron() }
+            }
+        }
 
         // 本机语音包由「离线语音包」页管(下载、删除),不在这里当普通服务编辑
         val services = snapshot.services.filter { it.id != OnDeviceCatalog.SERVICE_ID }

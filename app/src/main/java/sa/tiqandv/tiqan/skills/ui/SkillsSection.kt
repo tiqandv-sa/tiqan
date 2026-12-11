@@ -70,6 +70,7 @@ internal fun SkillsSection(vm: MemoryViewModel, ui: SkillsUi, pending: Boolean, 
     var acting by remember { mutableStateOf<SkillRow?>(null) }
     var editingSkill by remember { mutableStateOf<SkillRow?>(null) }
     var importing by remember { mutableStateOf(false) }
+    var repoDownloadOpen by remember { mutableStateOf(false) }
     var updating by remember { mutableStateOf<SkillRow?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -126,6 +127,9 @@ internal fun SkillsSection(vm: MemoryViewModel, ui: SkillsUi, pending: Boolean, 
             ListRow(null, stringResource(R.string.market_title), onClick = onMarket) {
                 RowChevron()
             }
+            ListRow(null, "تنزيل حسب التحديد (من المستودع)", onClick = { repoDownloadOpen = true }) {
+                RowChevron()
+            }
         }
         val inUse = ui.appKnowledge.filter { it.stage != AppKnowledgeStage.Draft }
         if (inUse.isNotEmpty()) {
@@ -171,6 +175,13 @@ internal fun SkillsSection(vm: MemoryViewModel, ui: SkillsUi, pending: Boolean, 
     }
 
     updating?.let { s -> UpdateDialog(vm, s) { updating = null } }
+
+    if (repoDownloadOpen) {
+        RepoSkillsDownloadDialog(
+            vm = vm,
+            onDismiss = { repoDownloadOpen = false },
+        )
+    }
 
     if (importing) {
         var text by remember { mutableStateOf("") }
@@ -336,4 +347,118 @@ private fun ChangesAndText(changed: List<String>, expanded: Boolean, content: @C
         }
         if (expanded) content()
     }
+}
+
+private data class RepoSkillOption(val id: String, val label: String, val desc: String)
+
+private val REPO_SKILL_OPTIONS = listOf(
+    RepoSkillOption("skill-creator", "skill-creator", "إنشاء وتطوير مهارات SKILL.md (Anthropic)"),
+    RepoSkillOption("mcp-builder", "mcp-builder", "بناء خوادم وأدوات MCP (Anthropic)"),
+    RepoSkillOption("coding-agent", "coding-agent", "تشغيل وكلاء البرمجة في الطرفية (OpenClaw)"),
+    RepoSkillOption("android-cli", "android-cli", "تطوير وتصحيح أندرويد من سطر الأوامر (Android)"),
+    RepoSkillOption("hf-cli", "hf-cli", "إدارة مستودعات ونماذج HuggingFace"),
+    RepoSkillOption("termux-cli-tools", "termux-cli-tools", "أدوات Termux و LiteRT-LM و MCP"),
+)
+
+@Composable
+private fun RepoSkillsDownloadDialog(vm: MemoryViewModel, onDismiss: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val c = MikaTheme.colors
+    var selected by remember { mutableStateOf(REPO_SKILL_OPTIONS.map { it.id }.toSet()) }
+    var busy by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf<String?>(null) }
+    var isError by remember { mutableStateOf(false) }
+
+    MikaDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text("تنزيل مهارات من المستودع") },
+        text = {
+            Column(Modifier.fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
+                Text(
+                    "حدد المهارات التي تريد تنزيلها من tiqandv-sa/tiqan:",
+                    style = MikaType.Hint,
+                    color = c.ink2,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+                REPO_SKILL_OPTIONS.forEach { item ->
+                    val checked = item.id in selected
+                    androidx.compose.foundation.layout.Row(
+                        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        androidx.compose.material3.Checkbox(
+                            checked = checked,
+                            enabled = !busy,
+                            onCheckedChange = { on ->
+                                selected = if (on) selected + item.id else selected - item.id
+                            },
+                        )
+                        Column(Modifier.padding(start = 4.dp)) {
+                            Text(item.label, style = MikaType.Body, color = c.ink)
+                            Text(item.desc, style = MikaType.Hint, color = c.ink3)
+                        }
+                    }
+                }
+                status?.let { msg ->
+                    Text(
+                        msg,
+                        style = MikaType.Hint,
+                        color = if (isError) c.bad else c.ok,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = !busy && selected.isNotEmpty(),
+                onClick = {
+                    busy = true
+                    isError = false
+                    status = "جاري التنزيل..."
+                    scope.launch {
+                        val client = sa.tiqandv.tiqan.core.net.NetProxy.shared.client()
+                        var okCount = 0
+                        var lastErr: String? = null
+                        withContext(Dispatchers.IO) {
+                            for (id in selected) {
+                                val url = "https://raw.githubusercontent.com/tiqandv-sa/tiqan/feat/termux-sip-bridge/skills/$id/SKILL.md"
+                                try {
+                                    val req = okhttp3.Request.Builder().url(url).build()
+                                    val md = client.newCall(req).execute().use { resp ->
+                                        if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                                        resp.body?.string().orEmpty()
+                                    }
+                                    if (md.isNotBlank()) {
+                                        val err = withContext(Dispatchers.Main) { vm.importSkill(md) }
+                                        if (err == null) okCount++ else lastErr = err
+                                    }
+                                } catch (t: Throwable) {
+                                    lastErr = "$id: ${t.message}"
+                                }
+                            }
+                        }
+                        busy = false
+                        if (okCount > 0 && lastErr == null) {
+                            status = "تم تنزيل واستيراد $okCount مهارات بنجاح (في قائمة المراجعة/التجربة)."
+                            isError = false
+                        } else if (okCount > 0) {
+                            status = "تم استيراد $okCount مهارات. ملاحظة: $lastErr"
+                            isError = false
+                        } else {
+                            status = lastErr ?: "تعذر تنزيل المهارات"
+                            isError = true
+                        }
+                    }
+                },
+            ) {
+                Text(if (busy) "جاري..." else "تنزيل المحدد")
+            }
+        },
+        dismissButton = {
+            TextButton(enabled = !busy, onClick = onDismiss) {
+                Text("إغلاق")
+            }
+        },
+    )
 }

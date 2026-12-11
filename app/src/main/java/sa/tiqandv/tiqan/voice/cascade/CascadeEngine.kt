@@ -48,14 +48,10 @@ class CascadeEngine(private val context: Context, private val environment: Voice
      */
     fun listenRef(use: CallUse): VoiceModelRef? {
         val shared = (selections.stt as? SttSelection.Model)?.ref
-            ?.takeIf { it != SttSelectionController.SYSTEM_STT_REF && !OnDeviceCatalog.isOnDevice(it) }
+            ?.takeIf { it != SttSelectionController.SYSTEM_STT_REF }
         return when (use) {
             CallUse.InApp -> shared
-            CallUse.Phone -> when (val own = selections.callStt) {
-                null -> shared
-                // AI 电话自己选的是语音包:照实说没有可用的,不悄悄改用语音输入那一个
-                else -> own.takeUnless(OnDeviceCatalog::isOnDevice)
-            }
+            CallUse.Phone -> selections.callStt ?: shared
         }
     }
 

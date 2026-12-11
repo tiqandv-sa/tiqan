@@ -52,6 +52,7 @@ enum class JevPreset(val endpoint: String?, val model: String?, val protocol: De
     Google(DecisionConfig.GOOGLE_ENDPOINT, DecisionConfig.GOOGLE_MODEL, DecisionProtocol.Google),
     TypeSafe(DecisionConfig.TYPE_SAFE_ENDPOINT, DecisionConfig.TYPE_SAFE_MODEL, DecisionProtocol.SystemOne),
     OpenRouter(DecisionConfig.OPEN_ROUTER_ENDPOINT, DecisionConfig.OPEN_ROUTER_MODEL, DecisionProtocol.SystemOne),
+    Local(DecisionConfig.LOCAL_ENDPOINT, DecisionConfig.LOCAL_MODEL, DecisionProtocol.Local),
     Custom(null, null, null);
 
     companion object {
@@ -191,20 +192,38 @@ fun JevSettingsContent(
                     JevPreset.Google -> "Google"
                     JevPreset.TypeSafe -> "TypeSafe"
                     JevPreset.OpenRouter -> "OpenRouter"
+                    JevPreset.Local -> "محلي (LiteRT-LM)"
                     JevPreset.Custom -> stringResource(R.string.preset_custom)
                 }
                 SelectChip(label, preset == p, { if (!busy) onPreset(p) }, Modifier.testTag("jev-preset-${p.name}"))
             }
         }
-        val endpointNote = if (config.protocol == DecisionProtocol.Google) R.string.jev_google_endpoint_note else R.string.jev_endpoint_note
-        GroupCard(note = stringResource(endpointNote)) {
-            InputRow(stringResource(R.string.jev_endpoint), config.endpoint, { if (!busy) onConfig(config.copy(endpoint = it)) },
-                DecisionConfig.GOOGLE_ENDPOINT, first = true, keyboard = KeyboardType.Uri, modifier = Modifier.testTag("jev-endpoint"))
-            InputRow(stringResource(R.string.jev_model), config.model, { if (!busy) onConfig(config.copy(model = it)) },
-                DecisionConfig.GOOGLE_MODEL, modifier = Modifier.testTag("jev-model"))
-            InputRow("API Key", apiKey, { if (!busy) onKey(it) }, stringResource(R.string.model_key_hint),
-                keyboard = KeyboardType.Password, secret = !showKey, modifier = Modifier.testTag("jev-key")) {
-                TextButton({ showKey = !showKey }) { Text(stringResource(if (showKey) R.string.hide else R.string.show)) }
+        val isLocal = config.protocol == DecisionProtocol.Local || preset == JevPreset.Local
+        if (isLocal) {
+            sa.tiqandv.tiqan.settings.ui.models.LiteRtLmCatalogSection(
+                selectedModel = config.model,
+                onSelectModel = { modelId ->
+                    if (!busy) onConfig(
+                        config.copy(
+                            endpoint = DecisionConfig.LOCAL_ENDPOINT,
+                            model = modelId,
+                            protocol = DecisionProtocol.Local,
+                        ),
+                    )
+                },
+            )
+            Spacer(Modifier.height(10.dp))
+        } else {
+            val endpointNote = if (config.protocol == DecisionProtocol.Google) R.string.jev_google_endpoint_note else R.string.jev_endpoint_note
+            GroupCard(note = stringResource(endpointNote)) {
+                InputRow(stringResource(R.string.jev_endpoint), config.endpoint, { if (!busy) onConfig(config.copy(endpoint = it)) },
+                    DecisionConfig.GOOGLE_ENDPOINT, first = true, keyboard = KeyboardType.Uri, modifier = Modifier.testTag("jev-endpoint"))
+                InputRow(stringResource(R.string.jev_model), config.model, { if (!busy) onConfig(config.copy(model = it)) },
+                    DecisionConfig.GOOGLE_MODEL, modifier = Modifier.testTag("jev-model"))
+                InputRow("API Key", apiKey, { if (!busy) onKey(it) }, stringResource(R.string.model_key_hint),
+                    keyboard = KeyboardType.Password, secret = !showKey, modifier = Modifier.testTag("jev-key")) {
+                    TextButton({ showKey = !showKey }) { Text(stringResource(if (showKey) R.string.hide else R.string.show)) }
+                }
             }
         }
         if (!canSave) {

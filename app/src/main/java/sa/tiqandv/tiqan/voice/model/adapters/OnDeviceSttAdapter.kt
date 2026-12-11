@@ -55,12 +55,11 @@ class OnDeviceSttAdapter(
 
     override fun start(context: Context, model: ResolvedVoiceModel, language: String?, hooks: SttHooks): SpeechSession {
         spec(model)
-        // 通话的声音从外面送进来;第一版通话不用本机语音包(出字太慢)
-        if (hooks.recorder != null) return FailedSession(SpeechFailure.Unavailable(SpeechEngineSpec.Why.OnDeviceUnsupported))
         prewarm(model)
         val transcribe = utterance(context, model, languageTag(context, language))
+        val recorder = hooks.recorder ?: PcmRecorder()
         // 转写的上限由 utterance 自己按录音长短算,不套整段上传那 30 秒(到点会被当成「连不上」)
-        return categorizedSession { ProviderSpeech(PcmRecorder(), transcribe, timeoutMs = Long.MAX_VALUE) }
+        return categorizedSession { ProviderSpeech(recorder, transcribe, timeoutMs = Long.MAX_VALUE) }
     }
 
     /** 按下说话时就在后台开始加载模型,和录音同时进行;出错留到转写时再报。 */

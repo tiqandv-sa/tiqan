@@ -83,7 +83,10 @@ fun VoicePacksScreen(onBack: () -> Unit) {
 /** 「离线语音包」一节:说明、最新一条结果提示、每个包一张卡片,以及流量和删除的确认框。 */
 @Composable
 fun VoicePacksSection(viewModel: VoicePacksViewModel) {
-    if (!viewModel.visible) return
+    if (!viewModel.visible) {
+        FooterNote("لا توجد حزم صوت متوافقة على هذا الجهاز حالياً.")
+        return
+    }
     val context = LocalContext.current
     val cards by viewModel.cards.collectAsState()
     val prompt by viewModel.prompt.collectAsState()

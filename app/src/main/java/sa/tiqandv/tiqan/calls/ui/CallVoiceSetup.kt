@@ -156,7 +156,7 @@ internal fun CallVoiceScreen(runtime: CallRuntime, onBack: () -> Unit, onOpenSer
                 val speak = s.callTts ?: s.tts
                 GroupLabel(stringResource(R.string.call_mode_speak))
                 VoiceOptionList(
-                    voiceOptions(VoiceCapability.TTS, snapshot, providers).filter { it.ref != TtsSelectionController.SYSTEM_TTS_REF },
+                    voiceOptions(VoiceCapability.TTS, snapshot, providers),
                     speak, stringResource(R.string.voice_try_tts), viewModel,
                     onPick = { option -> run { runtime.selectPhoneVoice(CallEngine.Standard, s.callStt, viewModel.ensureInCatalog(option), "") } },
                     onTest = { option -> viewModel.tryChoice(option, sample) },

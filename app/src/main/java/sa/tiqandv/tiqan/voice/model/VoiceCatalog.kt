@@ -88,6 +88,8 @@ enum class TtsProtocol {
      * `endpoint` is the API base (`…/v1`) or the full `…/chat/completions` URL.
      */
     ChatCompletionsAudio,
+    /** On-device offline synthesis (sherpa-onnx VITS / Piper voice pack). */
+    OnDevice,
 }
 
 /** How the two call features turn speech into a reply. */

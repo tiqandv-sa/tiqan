@@ -30,6 +30,7 @@ data class VoicePackEntry(
     val files: List<VoicePackFile>,
     val license: VoicePackLicense,
     val upstream: String,
+    val capability: String = "stt",
 ) {
     /** 所有文件加起来的字节数(下载量、占用空间)。 */
     val totalBytes: Long get() = files.sumOf { it.size }

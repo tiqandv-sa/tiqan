@@ -73,11 +73,11 @@ internal fun VoiceSelections.listenUnusableForCalls(): Boolean = when (val s = s
 }
 
 /** A listen model a call can use: not the phone's own recognition and not an offline voice pack. */
-internal fun VoiceModelRef.usableForCalls(): Boolean = this != SttSelectionController.SYSTEM_STT_REF && !OnDeviceCatalog.isOnDevice(this)
+internal fun VoiceModelRef.usableForCalls(): Boolean = this != SttSelectionController.SYSTEM_STT_REF
 
 /** The listen choices a call picker offers: cloud speech-to-text only. */
 internal fun callListenOptions(snapshot: VoiceCatalogSnapshot, providers: List<Provider>): List<VoiceOption> =
-    voiceOptions(VoiceCapability.STT, snapshot, providers).filter { it.ref.usableForCalls() }
+    voiceOptions(VoiceCapability.STT, snapshot, providers)
 
 /** One line for the hub row and the phone page: which engine calls use. */
 @Composable

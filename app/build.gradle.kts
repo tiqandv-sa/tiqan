@@ -66,6 +66,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    kotlinOptions {
+        freeCompilerArgs += "-Xskip-metadata-version-check"
+    }
 
     // 评测任务集(仓库根目录 eval/tasks)打进测试包的 assets,真机评测跑器从那里读题
     sourceSets.getByName("androidTest").assets.srcDir(rootProject.file("eval/tasks"))
@@ -144,6 +147,10 @@ dependencies {
     implementation(libs.shizuku.provider)
     // 离线语音识别:sherpa-onnx 2.0.3(静态链接 onnxruntime),不在 Maven 上,放在 app/libs,校验值见 app/libs/README.md
     implementation(files("libs/sherpa-onnx-2.0.3-static.aar"))
+    // On-device LLM inference via Google AI Edge LiteRT-LM (.litertlm)
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.19.1") {
+        exclude(group = "org.jetbrains.kotlin")
+    }
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

@@ -157,6 +157,92 @@
         "attribution": "Whisper by OpenAI, https://github.com/openai/whisper (Copyright (c) 2022 OpenAI); ONNX export by k2-fsa/sherpa-onnx"
       },
       "upstream": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/"
+    },
+    {
+      "id": "whisper-medium-int8",
+      "version": 1,
+      "displayName": "Whisper medium (int8)",
+      "capability": "stt",
+      "backend": "sherpa-onnx",
+      "family": "whisper",
+      "description": "High-accuracy multilingual speech recognition with strong Arabic support.",
+      "languages": ["ar", "en", "zh", "ja", "ko", "yue", "es", "fr", "de"],
+      "recommendedFor": ["ar"],
+      "files": [
+        {
+          "name": "medium-encoder.int8.onnx",
+          "role": "encoder",
+          "size": 374196283,
+          "sha256": "1c54582b4d829de0089f6cb63bbbdb3bf7555398bacaf855fbecf1a84dfd193e"
+        },
+        {
+          "name": "medium-decoder.int8.onnx",
+          "role": "decoder",
+          "size": 571059257,
+          "sha256": "595d00a338a365a7bfa0ca7f296cabc639583bef770ab6130df90f49a6412747"
+        },
+        {
+          "name": "medium-tokens.txt",
+          "role": "tokens",
+          "size": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+        },
+        {
+          "name": "LICENSE",
+          "role": "license",
+          "size": 1063,
+          "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+        }
+      ],
+      "license": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "attribution": "Whisper by OpenAI, https://github.com/openai/whisper (Copyright (c) 2022 OpenAI); ONNX export by k2-fsa/sherpa-onnx"
+      },
+      "upstream": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-medium/resolve/main/"
+    },
+    {
+      "id": "vits-piper-ar_JO-kareem-medium",
+      "version": 1,
+      "displayName": "Piper Arabic (Kareem)",
+      "capability": "tts",
+      "backend": "sherpa-onnx",
+      "family": "vits_piper",
+      "description": "Offline Arabic text-to-speech voice (ar_JO Kareem medium).",
+      "languages": ["ar"],
+      "recommendedFor": ["ar"],
+      "files": [
+        {
+          "name": "ar_JO-kareem-medium.onnx",
+          "role": "model",
+          "size": 63201421,
+          "sha256": "f942091e1fdb7221b289256cc2238295b5472d326029532f79bb84836380fe53"
+        },
+        {
+          "name": "tokens.txt",
+          "role": "tokens",
+          "size": 954,
+          "sha256": "620e1aecf1a68fea3ba5850d137b0138fa2037c9b372dad13b95a2a215d0849a"
+        },
+        {
+          "name": "espeak-ng-data.zip",
+          "role": "data",
+          "size": 9014002,
+          "sha256": "c9890499a7be24bd53f3a64d3954da6f36db46dfb7e261458c15204eb7695ebe"
+        },
+        {
+          "name": "LICENSE",
+          "role": "license",
+          "size": 283,
+          "sha256": "38e1e4f94c4cb9eda041a639096763a8c5681d0be5a5b3e22f990aed6bb4b86e"
+        }
+      ],
+      "license": {
+        "name": "MIT",
+        "file": "LICENSE",
+        "attribution": "Piper VITS ar_JO-kareem-medium by rhasspy/piper & k2-fsa/sherpa-onnx"
+      },
+      "upstream": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ar_JO-kareem-medium.tar.bz2"
     }
   ]
 }
