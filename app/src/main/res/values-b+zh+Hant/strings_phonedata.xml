@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phone_data_group">手機資料</string>
-    <string name="phone_data_grant">一鍵全部授權</string>
-    <string name="phone_data_grant_sub">%2$d 組資料裡 %1$d 組已就緒</string>
-    <string name="phone_data_grant_done">已全部授權</string>
-    <string name="phone_data_grant_missing">沒授上:%1$s</string>
-    <string name="phone_data_footer">讓 تيقن AI 直接讀寫簡訊、通話紀錄、聯絡人、日曆、健康、檔案、位置、使用時間和系統設定。權限由內建助手一次授好;沒有這些權限時 تيقن AI 照樣經各 App 的介面去做。</string>
+    <string name="phone_data_group">بيانات الهاتف</string>
+    <string name="phone_data_grant">منح الكل مرة واحدة</string>
+    <string name="phone_data_grant_sub">%1$d من %2$d مجموعات بيانات جاهزة</string>
+    <string name="phone_data_grant_done">تم منح الكل</string>
+    <string name="phone_data_grant_missing">لم يُمنح: %1$s</string>
+    <string name="phone_data_footer">يتيح لـ تيقن AI قراءة الرسائل وسجل المكالمات وجهات الاتصال والتقويم والصحة والملفات والموقع والاستخدام والإعدادات وتغييرها مباشرة. يمنح المساعد المدمج الأذونات مرة واحدة؛ وبدونها يواصل تيقن AI العمل عبر شاشات التطبيقات.</string>
 </resources>

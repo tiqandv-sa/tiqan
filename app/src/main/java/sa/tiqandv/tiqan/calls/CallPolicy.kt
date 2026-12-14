@@ -166,8 +166,8 @@ internal object CallPolicy {
     }
 
     private const val IDENTITY_GREETING = "مرحباً، أنا مساعد تيقن AI للمكالمات. "
-    private const val LEGACY_IDENTITY_GREETING = "您好，我是 Mika AI 电话助手。"
-    private const val LEGACY_IDENTITY_GREETING_2 = "您好，我是 Mika 的 AI 电话助手。"
+    private const val LEGACY_IDENTITY_GREETING = "您好，我是 Tiqan AI 电话助手。"
+    private const val LEGACY_IDENTITY_GREETING_2 = "您好，我是 Tiqan AI 的 AI 电话助手。"
     private const val LEGACY_INCOMING_GREETING = "请问有什么需要我转告？"
     private const val INCOMING_GREETING = "كيف يمكنني مساعدتك؟"
     const val DEFAULT_GREETING = IDENTITY_GREETING + INCOMING_GREETING

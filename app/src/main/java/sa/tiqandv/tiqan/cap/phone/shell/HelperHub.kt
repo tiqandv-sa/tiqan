@@ -195,7 +195,7 @@ class HelperHub internal constructor(
     fun attachapatch(binder: IBinder): IMikaShell? {
         // 启动前查过暂停、Binder 却在暂停之后才到:不收,调用方见 null 会解绑
         if (pause.paused()) {
-            Log.w(TAG, "apatch helper refused: Mika is paused")
+            Log.w(TAG, "apatch helper refused: Tiqan AI is paused")
             return null
         }
         val shell = IMikaShell.Stub.asInterface(binder) ?: return null

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">问问 تيقن AI…</string>
-    <string name="assistant_this_screen">这一屏</string>
-    <string name="assistant_screen_reading">正在读屏幕…</string>
-    <string name="assistant_screen_of">会带上 %1$s 这一屏</string>
-    <string name="assistant_screen_dropped">不带 %1$s 这一屏</string>
-    <string name="assistant_screen_blocked">看不到 %1$s 的屏幕</string>
-    <string name="assistant_screen_remove">不带</string>
-    <string name="assistant_screen_add">带上屏幕</string>
-    <string name="assistant_share_blocked">%1$s 还没开放给 تيقن AI</string>
-    <string name="assistant_mic">按住说话，点一下转文字</string>
-    <string name="assistant_role_title">设为默认数字助理</string>
-    <string name="assistant_role_on">长按电源键或主屏幕键叫出 تيقن AI，带上当前屏幕</string>
-    <string name="assistant_role_off">把 تيقن AI 设为默认数字助理，长按就能叫出，不用胶囊</string>
-    <string name="assistant_role_held">已设置</string>
-    <string name="assistant_role_not_held">未设置</string>
-    <string name="assistant_role_set_now">用内置助手一键设置</string>
-    <string name="assistant_role_set_failed">没设成功，请在系统设置里选 تيقن AI。</string>
+    <string name="assistant_hint">اسأل تيقن AI…</string>
+    <string name="assistant_this_screen">هذه الشاشة</string>
+    <string name="assistant_screen_reading">جارٍ قراءة الشاشة…</string>
+    <string name="assistant_screen_of">سيتم إرسال شاشة %1$s</string>
+    <string name="assistant_screen_dropped">لن يتم إرسال شاشة %1$s</string>
+    <string name="assistant_screen_blocked">تعذّر رؤية شاشة %1$s</string>
+    <string name="assistant_screen_remove">لا ترسل</string>
+    <string name="assistant_screen_add">أرسل الشاشة</string>
+    <string name="assistant_share_blocked">لم تتم مشاركة %1$s مع تيقن AI بعد</string>
+    <string name="assistant_mic">اضغط مطولاً للتحدث، وانقر للإملاء</string>
+    <string name="assistant_role_title">المساعد الرقمي الافتراضي</string>
+    <string name="assistant_role_on">اضغط مطولاً على زر التشغيل أو زر الشاشة الرئيسية لاستدعاء تيقن AI مع الشاشة الحالية</string>
+    <string name="assistant_role_off">اجعل تيقن AI المساعد الرقمي الافتراضي لاستدعائه بضغطة مطولة دون الكبسولة</string>
+    <string name="assistant_role_held">مفعّل</string>
+    <string name="assistant_role_not_held">غير مفعّل</string>
+    <string name="assistant_role_set_now">اضبطه بالمساعد المدمج</string>
+    <string name="assistant_role_set_failed">تعذّر الضبط. اختر تيقن AI من إعدادات النظام.</string>
 </resources>

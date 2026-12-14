@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="capsule_edge_reveal">顯示膠囊</string>
-    <string name="capsule_hide_at_edge">貼邊自動隱藏</string>
-    <string name="capsule_hide_fullscreen">全螢幕時隱藏膠囊</string>
-    <string name="capsule_tile_label">تيقن AI 膠囊</string>
-    <string name="capsule_tile_enabled">允許加入快速設定</string>
-    <string name="capsule_tile_setup">請開啟 تيقن AI，設定好手機操作後使用浮動膠囊。</string>
-    <string name="pip_size_smaller">縮小畫面</string>
-    <string name="pip_size_larger">放大畫面</string>
-    <string name="pip_size_reset">恢復預設大小</string>
+    <string name="capsule_edge_reveal">إظهار الكبسولة</string>
+    <string name="capsule_hide_at_edge">إخفاء تلقائي عند حافة الشاشة</string>
+    <string name="capsule_hide_fullscreen">إخفاء الكبسولة في وضع ملء الشاشة</string>
+    <string name="capsule_tile_label">كبسولة تيقن AI</string>
+    <string name="capsule_tile_enabled">متاح في الإعدادات السريعة</string>
+    <string name="capsule_tile_setup">افتح تيقن AI وأعدّ التحكم بالهاتف لاستخدام الكبسولة العائمة.</string>
+    <string name="pip_size_smaller">تصغير المعاينة</string>
+    <string name="pip_size_larger">تكبير المعاينة</string>
+    <string name="pip_size_reset">إعادة ضبط حجم المعاينة</string>
 </resources>

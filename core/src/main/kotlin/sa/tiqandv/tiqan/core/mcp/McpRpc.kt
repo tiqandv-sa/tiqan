@@ -159,7 +159,7 @@ class McpRpc(
         } catch (e: McpTaskTools.ToolError) {
             return Call.Done(toolResult(e.message ?: "error", null, isError = true))
         } catch (e: Exception) {
-            return Call.Done(toolResult("Mika could not do that: ${e.message ?: e::class.simpleName}", null, isError = true))
+            return Call.Done(toolResult("Tiqan AI could not do that: ${e.message ?: e::class.simpleName}", null, isError = true))
         }
         return Call.Done(toolResult(out.toString(), out, isError = false))
     }
@@ -171,7 +171,7 @@ class McpRpc(
     }
 
     private fun capabilities() = buildJsonObject { putJsonObject("tools") { put("listChanged", false) } }
-    private fun serverInfo() = buildJsonObject { put("name", "mika"); put("title", "Mika"); put("version", serverVersion) }
+    private fun serverInfo() = buildJsonObject { put("name", "mika"); put("title", "Tiqan AI"); put("version", serverVersion) }
 
     private fun clientName(info: JsonElement?): String? =
         ((info as? JsonObject)?.get("name") as? JsonPrimitive)?.contentOrNull?.take(64)

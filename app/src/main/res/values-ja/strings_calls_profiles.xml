@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="calls_voice_service">リアルタイム音声サービス</string>
-    <string name="calls_voice_profiles_intro">複数のリアルタイム音声設定を保存できます。着信と発信では同じデフォルトを使い、個々の発信では別の設定を選べます。接続テストと端末の双方向音声検証は別の確認です。</string>
+    <string name="calls_voice_service">خدمة الصوت الفوري</string>
+    <string name="calls_voice_profiles_intro">احفظ عدة إعدادات للصوت الفوري. تستخدم المكالمات الواردة والصادرة الإعداد الافتراضي، ويمكن لكل مكالمة صادرة اختيار إعداد آخر. اختبار الاتصال والتحقق من صوت الهاتف في الاتجاهين إجراءان منفصلان.</string>
     <string name="calls_voice_profile_subtitle">%1$s · %2$s</string>
-    <string name="calls_voice_audio_verified">端末の音声を検証済み</string>
-    <string name="calls_voice_audio_unverified">端末の音声は未検証</string>
-    <string name="calls_voice_selected">現在のデフォルト設定</string>
-    <string name="calls_voice_status_untested">接続テストが必要</string>
-    <string name="calls_voice_status_tested">接続テスト済み</string>
-    <string name="calls_voice_select">デフォルトに設定</string>
-    <string name="calls_voice_delete">設定を削除</string>
-    <string name="calls_voice_delete_confirm">「%1$s」と端末に保存された認証情報を削除しますか？通話履歴は削除されません。</string>
-    <string name="calls_voice_test">接続をテスト</string>
-    <string name="calls_voice_testing">テスト中…</string>
-    <string name="calls_voice_add">リアルタイム音声設定を追加</string>
-    <string name="calls_voice_edit">リアルタイム音声設定を編集</string>
-    <string name="calls_voice_test_note">接続できても、携帯電話の通話で双方向の音声を保証するものではありません。自動応答を有効にする前に、実際のテスト通話を行ってください。</string>
-    <string name="calls_voice_name">設定名</string>
-    <string name="calls_voice_endpoint">エンドポイント（wss）</string>
-    <string name="calls_voice_model">リアルタイム対話モデル</string>
-    <string name="calls_voice_default_name">デフォルトのリアルタイム音声</string>
-    <string name="calls_voice_protocol">統合型リアルタイム音声：認識、対話、発話を1つのサービスで処理します。</string>
-    <string name="calls_voice_credentials_keep">空欄のままにすると保存済みの認証情報を保持します。新しい認証情報を入力すると置き換わり、再テストが必要です。</string>
+    <string name="calls_voice_audio_verified">تم التحقق من صوت الهاتف</string>
+    <string name="calls_voice_audio_unverified">لم يتم التحقق من صوت الهاتف</string>
+    <string name="calls_voice_selected">الإعداد الافتراضي الحالي</string>
+    <string name="calls_voice_status_untested">يلزم اختبار الاتصال</string>
+    <string name="calls_voice_status_tested">تم اختبار الاتصال</string>
+    <string name="calls_voice_select">تعيين كافتراضي</string>
+    <string name="calls_voice_delete">حذف الإعداد</string>
+    <string name="calls_voice_delete_confirm">هل تريد حذف %1$s وبيانات الاعتماد المحفوظة على الجهاز؟ لن تُحذف سجلات المكالمات.</string>
+    <string name="calls_voice_test">اختبار الاتصال</string>
+    <string name="calls_voice_testing">جارٍ الاختبار…</string>
+    <string name="calls_voice_add">إضافة إعداد صوت فوري</string>
+    <string name="calls_voice_edit">تعديل إعداد الصوت الفوري</string>
+    <string name="calls_voice_test_note">لا يثبت نجاح الاتصال عمل الصوت في الاتجاهين أثناء مكالمة هاتفية. أجرِ مكالمة اختبار حقيقية قبل تفعيل الرد التلقائي.</string>
+    <string name="calls_voice_name">اسم الإعداد</string>
+    <string name="calls_voice_endpoint">عنوان نقطة النهاية (wss)</string>
+    <string name="calls_voice_model">نموذج الحوار الفوري</string>
+    <string name="calls_voice_default_name">الصوت الفوري الافتراضي</string>
+    <string name="calls_voice_protocol">صوت فوري متكامل: تتولى خدمة واحدة التعرف والحوار والنطق.</string>
+    <string name="calls_voice_credentials_keep">اترك الحقل فارغًا للاحتفاظ ببيانات الاعتماد المحفوظة. ستؤدي البيانات الجديدة إلى استبدال القديمة وإعادة الاختبار.</string>
 </resources>

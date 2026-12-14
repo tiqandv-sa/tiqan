@@ -107,7 +107,7 @@ class TaskService : Service() {
     /** 几个任务共用的屏幕常亮锁。 */
     internal val wakeLock by lazy { SharedWakeLock(ScreenWakeLock(this)) }
     /** 几个任务(和派发中的工作流步骤)共用的 CPU 锁:熄屏、Doze 里也接着跑;各持一份,见 [KeepAwake]。 */
-    internal val cpuWake by lazy { SharedWakeLock(CpuWakeLock(this, "Mika:run")) }
+    internal val cpuWake by lazy { SharedWakeLock(CpuWakeLock(this, "Tiqan AI:run")) }
 
     internal fun reservePackage(pkg: String, runKey: String, stillUsed: () -> Boolean) = center.reserve(pkg, runKey, stillUsed)
     internal fun packageFree(pkg: String, runKey: String, stillUsed: () -> Boolean) = center.appFree(pkg, runKey, stillUsed)

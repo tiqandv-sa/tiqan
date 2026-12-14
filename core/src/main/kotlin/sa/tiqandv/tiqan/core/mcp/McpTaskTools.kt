@@ -45,7 +45,7 @@ class McpTaskTools(
     data class Tool(val name: String, val description: String, val schema: JsonObject, val readOnly: Boolean)
 
     val tools: List<Tool> = listOf(
-        Tool(RUN, "Hand Mika a task to do on the Android phone. Mika runs its own agent on the phone (apps, web, files) " +
+        Tool(RUN, "Hand Tiqan AI a task to do on the Android phone. Tiqan AI runs its own agent on the phone (apps, web, files) " +
             "and records the task in a conversation the user can see in the app. Returns a task_id right away; " +
             "follow it with mika_wait_task. Payments and confirmations are never approved over MCP.",
             schema(required = listOf("goal")) {
@@ -56,7 +56,7 @@ class McpTaskTools(
                 }
                 putJsonObject("conversation") {
                     put("type", "string")
-                    put("description", "Optional: continue a conversation returned by an earlier task so Mika keeps its context.")
+                    put("description", "Optional: continue a conversation returned by an earlier task so Tiqan AI keeps its context.")
                 }
                 if (service.fileAccess != null) putJsonObject("attachments") {
                     put("type", "array"); put("maxItems", MAX_ATTACHMENTS)
@@ -75,7 +75,7 @@ class McpTaskTools(
                     put("description", "Longest wait in seconds.")
                 }
             }, readOnly = true),
-        Tool(ANSWER, "Answer the question Mika asked in this task (status waiting_for_answer). " +
+        Tool(ANSWER, "Answer the question Tiqan AI asked in this task (status waiting_for_answer). " +
             "Cannot approve payments, confirmations or steps handed to the user; those stay on the phone.",
             schema(required = listOf("task_id", "text")) {
                 taskIdProp()
@@ -88,7 +88,7 @@ class McpTaskTools(
                 taskIdProp()
                 putJsonObject("text") { put("type", "string"); put("minLength", 1); put("maxLength", RemoteTaskService.MAX_STEER) }
             }, readOnly = false),
-        Tool(CANCEL, "Ask Mika to stop a remote task. accepted=true means the stop request reached the task, not that it has stopped; " +
+        Tool(CANCEL, "Ask Tiqan AI to stop a remote task. accepted=true means the stop request reached the task, not that it has stopped; " +
             "check mika_task_status for status cancelled. accepted=false with status means the task had already finished.",
             schema(required = listOf("task_id")) { taskIdProp() }, readOnly = false),
         Tool(LIST, "Recent remote tasks, newest first.",

@@ -1,8 +1,8 @@
 <resources>
-    <string name="relock_guard_title">任务已解锁手机</string>
-    <string name="relock_guard_body">任务结束后 تيقن AI 会自动锁回手机。如果 تيقن AI 意外停止，请检查手机是否已锁。</string>
-    <string name="relock_failed_title">手机可能还没锁上</string>
-    <string name="relock_failed_body">تيقن AI 没能确认手机已重新锁上，请检查并手动锁屏。</string>
-    <string name="unlock_recovery_title">解锁手机以继续任务</string>
-    <string name="unlock_recovery_body">任务进行中手机锁屏，自动解锁没有成功。请手动解锁，任务会接着做。</string>
+    <string name="relock_guard_title">ألغت المهمة قفل الهاتف</string>
+    <string name="relock_guard_body">سيعيد تيقن AI قفل الهاتف عند انتهاء المهمة. إذا توقف تيقن AI فجأة، فتحقق من أن الهاتف مقفل.</string>
+    <string name="relock_failed_title">قد يكون الهاتف ما زال مفتوحًا</string>
+    <string name="relock_failed_body">لم يتمكن تيقن AI من تأكيد إعادة قفل الهاتف. تحقق منه واقفله بنفسك.</string>
+    <string name="unlock_recovery_title">افتح القفل لمتابعة المهمة</string>
+    <string name="unlock_recovery_body">انقفل الهاتف أثناء المهمة ولم ينجح فتح القفل التلقائي. افتحه بنفسك وستستأنف المهمة.</string>
 </resources>

@@ -346,7 +346,7 @@ class SlackApi(
         fun appManifestJson(): String = """
             {
               "display_information": {
-                "name": "Mika"
+                "name": "Tiqan AI"
               },
               "features": {
                 "app_home": {
@@ -355,7 +355,7 @@ class SlackApi(
                   "messages_tab_read_only_enabled": false
                 },
                 "bot_user": {
-                  "display_name": "Mika",
+                  "display_name": "Tiqan AI",
                   "always_online": true
                 }
               },
